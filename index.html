@@ -106,7 +106,14 @@ figure.rv{opacity:1;transform:scale(1.06);clip-path:inset(0 0 100% 0);transition
 body.cardsOn .top{z-index:17}
 /* summaries: stacked cards, one per book */
 .cards{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
-body.cardsOn .cards{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+.cards.on{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap}
+.rb{padding:13px 20px;border:1px solid #3a3a3a;border-radius:99px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#ddd;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.rb.solid{background:var(--yellow);border-color:var(--yellow);color:#000}
+.rb:hover{background:#fff;border-color:#fff;color:#000}
+.paper{width:min(920px,calc(100% - 32px));margin:calc(20*var(--u)) auto 70px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;translate:0 60px;transition:opacity .8s var(--ease),translate 1s var(--ease)}
+.cards.on .paper{opacity:1;translate:0 0;transition-delay:.35s}
+.paper img{display:block;width:100%;height:auto}
 .chead{padding:calc(130*var(--u)) calc(28*var(--u)) calc(50*var(--u))}
 .chead small,.cnt{font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.14em;color:#8b8b8b}
 .chead h2{margin-top:calc(18*var(--u));font:800 clamp(52px,9vw,150px)/.9 "Inter Tight",sans-serif;letter-spacing:-.055em;color:var(--yellow)}
@@ -237,7 +244,7 @@ html.snapy{scroll-snap-type:y mandatory}
 <div class="load" id="load">SUNDRAM KHORANA</div>
 
 <header class="ui top"><b>SUNDRAM KHORANA</b><button id="bIndex">Index</button><button id="bContact" class="hidem">Contact</button></header>
-<div class="ui tabs browse" role="group" aria-label="View"><button id="tBooks" aria-pressed="true">Books</button><button id="tCards" aria-pressed="false">Summaries</button></div>
+<div class="ui tabs browse" role="group" aria-label="View"><button id="tBooks" aria-pressed="true">Books</button><button id="tCards" aria-pressed="false">Summaries</button><button id="tResume" aria-pressed="false">Resume</button></div>
 <div class="ui right"><button class="round browse hidem" id="bFull" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="seg browse" role="group" aria-label="Motion"><button id="vOrbit" aria-pressed="true">Orbit</button><button id="vHold" aria-pressed="false">Hold</button></div><button class="round" id="bShuffle" aria-label="Random book"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button></div>
 
 <div class="tag" id="tag"><span class="t1" id="t1"></span><button class="t2" id="t2"></button></div>
@@ -267,6 +274,12 @@ html.snapy{scroll-snap-type:y mandatory}
   <div class="marq" aria-hidden="true"><div id="marq"></div></div>
   <div class="stack" id="stack"></div>
   <footer class="cfoot"><button id="cTop">BACK TO THE TOP ↑</button><button id="cOrbit">BACK TO THE ORBIT</button></footer>
+</section>
+
+<section class="cards" id="resume" aria-hidden="true" aria-label="Resume">
+  <header class="chead"><small>✦ RESUME</small><h2>The one-page<br>version.</h2><div class="crow"><p>Every role, number and qualification on a single page. The PDF has working links.</p><div class="rbtns"><a class="rb solid" href="files/Sundram_Khorana_Resume.pdf" download>DOWNLOAD PDF ↓</a><a class="rb" href="files/Sundram_Khorana_Resume.pdf" target="_blank" rel="noopener">OPEN IN NEW TAB ↗</a></div></div></header>
+  <div class="paper"><img src="img/resume.png" alt="Sundram Khorana's one-page resume" width="1819" height="2573" loading="lazy"></div>
+  <footer class="cfoot"><button id="rTop">BACK TO THE TOP ↑</button><button id="rOrbit">BACK TO THE ORBIT</button></footer>
 </section>
 
 <div class="sheet" id="sIndex" aria-hidden="true"><button class="x">CLOSE ×</button><ol id="idx"></ol></div>
@@ -554,7 +567,8 @@ addEventListener('scroll',prog,{passive:true});addEventListener('resize',()=>{se
 $('#more').onclick=()=>scrollTo({top:atEnd?0:topOf(secs[Math.min(secs.length-1,secAt+1)]),behavior:reduce?'auto':'smooth'});
 
 /* ---------- summaries: one stacked card per book ---------- */
-let cardsOn=false;const cardsEl=$('#cards');
+/* cardsOn = a panel (Summaries or Resume) covers the orbit; panelEl = which one */
+let cardsOn=false,panelEl=null;const cardsEl=$('#cards'),resEl=$('#resume');
 $('#marq').innerHTML=(B.slice(1,8).map(b=>`<span>${b.t}</span>`).join('')).repeat(4);
 function cardSide(b){if(b.photo)return`<img src="img/portrait.jpg" alt="Sundram Khorana" style="object-position:50% 20%">`;if(b.cimg)return`<img src="${b.cimg}" alt="">`;
   if(b.L)return`<img class="logo" src="${b.L.coverURL}" alt="${b.mark} logo">`;return`<b>${b.mark}</b>`}
@@ -565,10 +579,16 @@ function buildCards(){$('#stack').innerHTML=B.map((b,i)=>`<article class="bk" st
   const cio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cio.unobserve(en.target)}}),{root:cardsEl,threshold:.15});
   $('#stack').querySelectorAll('.bk').forEach(c=>cio.observe(c));
   $('#stack').querySelectorAll('.open').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.i;closeCards();setTimeout(()=>{go(i);setTimeout(()=>enter(i),700)},500)})}
-function openCards(){if(mode==='detail'||cardsOn)return;cardsOn=true;buildCards();cardsEl.scrollTop=0;document.body.classList.add('cardsOn');cardsEl.setAttribute('aria-hidden',false);$('#tCards').setAttribute('aria-pressed',true);$('#tBooks').setAttribute('aria-pressed',false)}
-function closeCards(){if(!cardsOn)return;cardsOn=false;document.body.classList.remove('cardsOn');cardsEl.setAttribute('aria-hidden',true);$('#tCards').setAttribute('aria-pressed',false);$('#tBooks').setAttribute('aria-pressed',true);touch()}
-$('#tCards').onclick=openCards;$('#tBooks').onclick=closeCards;$('#cOrbit').onclick=closeCards;
-$('#cTop').onclick=()=>cardsEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+const tabBtn={books:$('#tBooks'),cards:$('#tCards'),resume:$('#tResume')};
+const pressTab=k=>{for(const n in tabBtn)tabBtn[n].setAttribute('aria-pressed',n===k)};
+function openPanel(el,k){if(mode==='detail'||panelEl===el)return;const prev=panelEl;
+  if(k==='cards')buildCards();el.scrollTop=0;el.style.zIndex=16;el.classList.add('on');el.setAttribute('aria-hidden',false);
+  if(prev){prev.style.zIndex=15;prev.classList.remove('on');prev.setAttribute('aria-hidden',true)}
+  panelEl=el;cardsOn=true;document.body.classList.add('cardsOn');pressTab(k)}
+const openCards=()=>openPanel(cardsEl,'cards'),openResume=()=>openPanel(resEl,'resume');
+function closeCards(){if(!cardsOn)return;panelEl.classList.remove('on');panelEl.setAttribute('aria-hidden',true);panelEl=null;cardsOn=false;document.body.classList.remove('cardsOn');pressTab('books');touch()}
+$('#tCards').onclick=openCards;$('#tResume').onclick=openResume;$('#tBooks').onclick=closeCards;$('#cOrbit').onclick=closeCards;$('#rOrbit').onclick=closeCards;
+$('#cTop').onclick=()=>cardsEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('#rTop').onclick=()=>resEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 /* ---------- the tag follows the front book's top corner ---------- */
 function tagUI(){const g=books[active];if(!g)return;const th=B[active].th;
@@ -588,7 +608,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   for(const g of books){const u=g.userData,h=(mode==='browse'&&u.i===hoverI)?1:0;u.hover+=(h-u.hover)*Math.min(1,dt*10)}
   bgNow.lerp(bgTo,reduce?1:1-Math.exp(-dt*5));R.setClearColor(bgNow);
   place(dt);scene.updateMatrixWorld();tagUI();
-  if(!(cardsOn&&cardsEl.getBoundingClientRect().top<1))R.render(scene,cam);requestAnimationFrame(frame)}
+  if(!(cardsOn&&panelEl.getBoundingClientRect().top<1))R.render(scene,cam);requestAnimationFrame(frame)}
 function ready(){if(started)return;started=true;$('#load').classList.add('done')}
 size();addEventListener('resize',size);
 const fontsReady=(document.fonts?Promise.all([document.fonts.load('600 60px "Inter Tight"'),document.fonts.load('500 20px "JetBrains Mono"'),document.fonts.load('700 20px Caveat')]):Promise.resolve()).catch(()=>{});
