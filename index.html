@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sundram Khorana</title>
+<meta name="description" content="Sundram Khorana's career as nine books orbiting him. Click a book to read the role, the work and the results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M9 7h11v18H9z' fill='%23FFD21F'/%3E%3Cpath d='M20 9l3 1v14l-3 1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--soft:rgba(255,255,255,.1);--dim:#8b8b8b;--faint:#4a4a4a;--line:rgba(255,255,255,.14);--yellow:#FFD21F;--u:min(100vw/1440,100vh/900);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);transition:background .6s;font:500 16px/1.25 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden;overscroll-behavior:none}
+body.detail{overflow-y:auto;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.point{cursor:pointer}
+.ui{position:fixed;z-index:5;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+body.detail .browse,body:not(.detail) .only-detail{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.top{left:calc(20*var(--u));top:calc(16*var(--u));display:flex;align-items:center;gap:calc(22*var(--u));font-size:max(12px,calc(13.5*var(--u)))}
+.top b{font-weight:600;letter-spacing:-.01em;font-size:max(13px,calc(15*var(--u)))}
+.top button{color:var(--dim);transition:color .2s}.top button:hover{color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:#000;border-radius:99px;padding:calc(4*var(--u)) calc(11*var(--u)) calc(4*var(--u)) calc(8*var(--u));font:500 max(10px,calc(11*var(--u)))/1 "JetBrains Mono",monospace;letter-spacing:.04em}
+.badge i{width:calc(22*var(--u));height:calc(10*var(--u));min-width:18px;min-height:8px;border:1.5px solid #000;border-radius:99px;position:relative}.badge i:after{content:"";position:absolute;left:38%;top:-1.5px;bottom:-1.5px;width:1.5px;background:#000;transform:skewX(-20deg)}
+.midbtn{left:50%;top:calc(14*var(--u));transform:translateX(-50%);width:calc(26*var(--u));height:calc(26*var(--u));min-width:24px;min-height:24px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;color:var(--dim)}
+.midbtn:hover{color:#fff;border-color:#777}.midbtn svg{width:55%;stroke:currentColor;fill:none;stroke-width:1.6}
+.right{right:calc(20*var(--u));top:calc(13*var(--u));display:flex;align-items:center;gap:calc(8*var(--u))}
+.seg{display:flex;background:#161616;border-radius:7px;padding:3px;font-size:max(11.5px,calc(12.5*var(--u)))}
+.seg button{padding:calc(5*var(--u)) calc(13*var(--u));border-radius:5px;color:var(--dim);transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
+.round{width:calc(28*var(--u));height:calc(28*var(--u));min-width:26px;min-height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--dim);transition:color .2s,transform .5s var(--ease)}
+.round:hover{color:var(--ink);transform:rotate(180deg)}.round svg{width:52%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.tag{position:fixed;z-index:6;left:0;top:0;pointer-events:none;will-change:transform;transition:opacity .3s}
+.tag:before{content:"";position:absolute;left:-5px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--soft)}
+.tag .t1{display:inline-block;margin-left:14px;background:var(--ink);color:var(--bg);font:700 max(17px,calc(21*var(--u)))/1 Caveat,cursive;padding:calc(4*var(--u)) calc(11*var(--u)) calc(5*var(--u));white-space:nowrap}
+.tag .t2{display:table;margin:3px 0 0 14px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:500 max(9.5px,calc(10.5*var(--u)))/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:calc(4*var(--u)) calc(8*var(--u));white-space:nowrap;pointer-events:auto}
+button.t2{cursor:pointer}button.t2:hover{background:var(--ink);color:var(--bg)}
+.ruler{left:calc(20*var(--u));top:68%;max-width:calc(100vw - 30px);overflow:hidden;display:flex;align-items:flex-end;transform:rotate(2.6deg);transform-origin:0 50%;font:400 max(9px,calc(10.5*var(--u)))/1 "JetBrains Mono",monospace;color:var(--faint)}
+.ruler span{position:relative;flex:none;width:calc(44*var(--u));padding-bottom:calc(12*var(--u));text-align:center;transition:color .3s}
+.ruler span:before{content:"";position:absolute;left:50%;bottom:0;width:1px;height:calc(7*var(--u));background:currentColor}
+.ruler span:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:repeating-linear-gradient(90deg,var(--faint) 0 1px,transparent 1px 25%)}
+.ruler span.has{color:#777}
+.ruler span.on{color:#fff;font-weight:500}.ruler span.on i{position:absolute;left:50%;top:calc(-10*var(--u));width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
+.meta{left:calc(20*var(--u));bottom:calc(86*var(--u));font:400 max(10px,calc(11.5*var(--u)))/1 "JetBrains Mono",monospace;color:var(--dim);display:flex;gap:calc(16*var(--u));white-space:nowrap}
+.meta b{color:#fff;font-weight:500}
+.title{left:calc(18*var(--u));bottom:calc(14*var(--u));font-weight:600;font-size:calc(74*var(--u));letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.desc{left:calc(846*var(--u));bottom:calc(20*var(--u));width:calc(330*var(--u));font-size:max(11.5px,calc(13.5*var(--u)));line-height:1.3;color:var(--dim)}
+.arrows{right:calc(20*var(--u));bottom:calc(18*var(--u));display:flex;gap:6px}
+.arrows button{width:calc(42*var(--u));height:calc(42*var(--u));min-width:38px;min-height:38px;background:#1c1c1c;border-radius:6px;display:grid;place-items:center;color:#aaa;transition:background .2s,color .2s}
+.arrows button:hover{background:#fff;color:#000}.arrows svg{width:40%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;z-index:20;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet ol{list-style:none;width:min(720px,92vw);max-height:84vh;overflow:auto}
+.sheet li button{display:grid;grid-template-columns:3em 1fr auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--line);font-size:clamp(18px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;color:#777;transition:color .2s,padding .3s var(--ease)}
+.sheet li button:hover{color:#fff;padding-left:14px}
+.sheet li span{font:400 12px "JetBrains Mono",monospace;letter-spacing:0;color:var(--dim)}
+.sheet .card{width:min(560px,88vw);font-size:clamp(18px,2vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.35}
+.sheet .card a{display:block;margin-top:14px;color:#fff;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sheet .card a:hover{color:var(--yellow)}
+.sheet .card small{display:block;margin-bottom:10px;font:400 12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.1em}
+.sheet .x{position:absolute;right:20px;top:16px;font:400 12px "JetBrains Mono",monospace;color:var(--dim)}
+.back{left:calc(20*var(--u));bottom:calc(18*var(--u));background:var(--soft);color:var(--ink);border-radius:99px;padding:calc(8*var(--u)) calc(15*var(--u));font-size:max(12px,calc(13*var(--u)));display:flex;gap:7px;align-items:center}
+.brand{left:calc(20*var(--u));top:calc(58*var(--u));height:max(30px,calc(46*var(--u)));display:flex;align-items:center;font:600 max(16px,calc(22*var(--u)))/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--ink);pointer-events:none}
+.brand img{height:100%;width:auto;max-width:calc(240*var(--u));object-fit:contain}
+.back:hover{background:var(--ink);color:var(--bg)}
+/* the round "scroll to explore" badge; at the end it turns into "back to the top" */
+.more{right:calc(24*var(--u));bottom:calc(20*var(--u));width:max(86px,calc(108*var(--u)));height:max(86px,calc(108*var(--u)));border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.more .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.more text{font:500 8.6px "JetBrains Mono",monospace;letter-spacing:.12em;fill:var(--ink)}
+.more .core{position:relative;width:44%;height:44%;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:max(16px,calc(19*var(--u)));transition:transform .4s var(--ease)}
+.more:hover .core{transform:scale(1.12)}
+.more .core span{display:block;animation:bob 1.6s ease-in-out infinite}
+.more .core i{display:block;font-style:normal;transition:transform .5s var(--ease)}
+.more.up .core i{transform:rotate(180deg)}
+@keyframes bob{50%{transform:translateY(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* reading progress: a bar across the top, a count, and a dot per section */
+.prog{left:0;right:0;top:0;height:3px;z-index:8;background:var(--line)}
+.prog i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
+.pcount{left:50%;top:calc(18*var(--u));transform:translateX(-50%);z-index:8;display:flex;gap:10px;align-items:center;font:500 max(10px,calc(11*var(--u)))/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.pcount b{color:var(--ink);font-weight:500;border:1px solid var(--line);border-radius:99px;padding:5px 9px}
+.rail{right:calc(22*var(--u));top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.rail button{display:flex;align-items:center;gap:10px;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.rail button:hover span{opacity:1;transform:none;color:var(--ink);background:var(--bg);padding:4px 6px;border-radius:4px}.rail button i{width:6px;height:6px;border-radius:99px;background:var(--line);box-shadow:0 0 0 1.5px var(--bg);transition:height .4s var(--ease),background .3s}
+.rail button.done i{background:var(--dim)}
+.rail button.on i{height:22px;background:var(--ink)}
+/* sections rise in as they snap into view */
+.rv{opacity:0;transform:translateY(42px);transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.in .rv,.rv.in{opacity:1;transform:none}
+figure.rv{opacity:1;transform:scale(1.06);clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease),transform 1.4s var(--ease)}
+.in figure.rv{clip-path:inset(0);transform:none}
+.bigs h3{overflow:hidden;padding-bottom:.04em}
+.bigs h3 span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--d,0)*28ms)}
+.bigs.in h3 span{transform:none}
+/* tabs: Books (the orbit) and Summaries (the cards) */
+.tabs{left:50%;top:calc(12*var(--u));transform:translateX(-50%);z-index:17;display:flex;background:#161616;border-radius:99px;padding:3px;font-size:max(12px,calc(13*var(--u)))}
+.tabs button{padding:calc(6*var(--u)) calc(16*var(--u));border-radius:99px;color:var(--dim);transition:background .3s,color .3s}
+.tabs button:hover{color:#fff}
+.tabs button[aria-pressed=true]{background:var(--yellow);color:#000}
+body.cardsOn .top{z-index:17}
+/* summaries: stacked cards, one per book */
+.cards{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
+body.cardsOn .cards{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+.chead{padding:calc(130*var(--u)) calc(28*var(--u)) calc(50*var(--u))}
+.chead small,.cnt{font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.14em;color:#8b8b8b}
+.chead h2{margin-top:calc(18*var(--u));font:800 clamp(52px,9vw,150px)/.9 "Inter Tight",sans-serif;letter-spacing:-.055em;color:var(--yellow)}
+.crow{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:calc(26*var(--u))}
+.crow p{max-width:30em;font-size:max(15px,calc(18*var(--u)));line-height:1.45;color:#bdbdbd}
+.marq{overflow:hidden;background:var(--yellow);color:#000;transform:rotate(-1.6deg);margin:calc(20*var(--u)) -20px calc(60*var(--u));padding:12px 0}
+.marq div{display:flex;width:max-content;animation:marq 34s linear infinite;font:700 max(15px,calc(19*var(--u)))/1 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.marq span{padding:0 18px}.marq span:after{content:"✦";margin-left:36px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.stack{padding:0 calc(28*var(--u)) 12vh}
+.bk{position:sticky;top:calc(84px + var(--i)*14px);display:flex;flex-direction:column;min-height:min(76svh,660px);margin-bottom:8vh;padding:calc(22*var(--u)) calc(30*var(--u)) calc(30*var(--u));border-radius:22px;background:var(--c);color:var(--k);box-shadow:0 -14px 40px rgba(0,0,0,.4);opacity:0;translate:0 70px;transition:opacity .8s var(--ease),translate 1s var(--ease)}
+.bk.in{opacity:1;translate:0 0}
+.bk .chd{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1.5px solid currentColor;font-size:max(13px,calc(14*var(--u)));font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pills i{font:500 max(10px,calc(11*var(--u)))/1 "JetBrains Mono",monospace;font-style:normal;border:1px solid currentColor;border-radius:99px;padding:6px 11px;white-space:nowrap}
+.pills i:first-child{background:var(--k);color:var(--c);border-color:var(--k)}
+.cbody{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:calc(48*var(--u));padding-top:calc(26*var(--u))}
+.cbody>div:first-child{display:flex;flex-direction:column}
+.num{font:800 clamp(60px,8.4vw,136px)/.82 "Inter Tight",sans-serif;letter-spacing:-.06em}
+.bk h3{margin-top:calc(22*var(--u));font:700 clamp(28px,3.4vw,54px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.bk p{margin-top:calc(16*var(--u));font-size:max(15px,calc(19*var(--u)));line-height:1.45;max-width:32em}
+.bk .open{align-self:flex-start;margin-top:auto;padding:12px 20px;border:1.5px solid currentColor;border-radius:99px;font:500 max(11px,calc(12*var(--u)))/1 "JetBrains Mono",monospace;letter-spacing:.1em;transition:background .25s,color .25s}
+.bk .open:hover{background:var(--k);color:var(--c)}
+.cside{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cside figure{flex:1;min-height:170px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 9%,transparent)}
+.cside figure{position:relative}
+.cside figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cside figure img.logo{position:static}
+.cside figure img.logo{width:auto;height:auto;max-width:62%;max-height:46%;object-fit:contain}
+.cside figure b{font:800 clamp(30px,4vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em;text-align:center;padding:0 12px}
+.cside dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cside dl div{border-top:1.5px solid currentColor;padding-top:9px;min-width:0}
+.cside dt{font:400 max(9.5px,calc(10.5*var(--u)))/1.25 "JetBrains Mono",monospace;opacity:.75}
+.cside dd{margin-top:6px;font:700 clamp(20px,2.1vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em}
+.cfoot{display:flex;justify-content:center;gap:12px;padding:0 20px 80px}
+.cfoot button{padding:13px 22px;border:1px solid #3a3a3a;border-radius:99px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#bdbdbd;transition:background .2s,color .2s}
+.cfoot button:hover{background:#fff;color:#000}
+body.detail:before,body.detail:after{content:"";position:fixed;left:0;right:0;z-index:4;pointer-events:none}
+body.detail:before{top:0;height:calc(130*var(--u));min-height:96px;background:linear-gradient(var(--bg) 62%,transparent)}
+body.detail:after{bottom:0;height:calc(90*var(--u));min-height:70px;background:linear-gradient(transparent,var(--bg) 55%)}
+.dwrap{position:relative;z-index:2;display:none;pointer-events:none}
+body.detail .dwrap{display:block}
+.dwrap section{pointer-events:auto}
+#dHero{height:100vh;height:100svh;touch-action:pan-y;cursor:pointer}
+body.detail .tag .t1{display:none}
+html.snapy{scroll-snap-type:y mandatory}
+.dwrap>section,.story article{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+.play{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(110*var(--u)) calc(22*var(--u)) calc(90*var(--u));text-align:center}
+.extraSec{display:flex;flex-direction:column;justify-content:center;padding:calc(110*var(--u)) calc(22*var(--u)) calc(90*var(--u))}
+.extraSec:has(.extra:empty){display:none}
+.play h2{margin-top:calc(26*var(--u));font-weight:600;font-size:calc(40*var(--u));letter-spacing:-.035em}
+.play .by{margin-top:6px;font:400 max(10px,calc(11.5*var(--u))) "JetBrains Mono",monospace;color:var(--dim)}
+.wave{margin-top:calc(34*var(--u));width:min(calc(520*var(--u)),86vw);height:calc(34*var(--u));min-height:26px;display:flex;align-items:center;gap:2px;cursor:pointer}
+.wave i{flex:1;background:#3a3a3a;border-radius:1px;transition:background .15s}.wave i.on{background:#fff}
+.times{width:min(calc(520*var(--u)),86vw);display:flex;justify-content:space-between;margin-top:8px;font:400 max(9.5px,calc(10.5*var(--u))) "JetBrains Mono",monospace;color:var(--dim)}
+.ctl{margin-top:calc(22*var(--u));display:flex;gap:10px;align-items:center}
+.ctl button{width:calc(38*var(--u));height:calc(38*var(--u));min-width:36px;min-height:36px;border-radius:50%;background:#1c1c1c;display:grid;place-items:center;transition:background .2s,color .2s}
+.ctl button:hover{background:#fff;color:#000}.ctl button.big{width:calc(48*var(--u));height:calc(48*var(--u));min-width:44px;min-height:44px;background:#2a2a2a}
+.ctl svg{width:38%;fill:currentColor}
+.excerpt{margin-top:calc(34*var(--u));width:min(calc(640*var(--u)),88vw);font-size:max(16px,calc(22*var(--u)));line-height:1.32;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.excerpt span{transition:color .35s}.excerpt span.on{color:#fff}
+.story{padding:0 calc(22*var(--u))}
+.story:empty{display:none}
+.story article{display:grid;grid-template-columns:1fr 1fr;gap:calc(60*var(--u));align-items:center;align-content:center;padding:calc(110*var(--u)) 0 calc(90*var(--u))}
+.story article:nth-child(even) figure{order:2}
+.story figure{height:min(52svh,34vw);overflow:hidden;border-radius:4px;background:var(--soft)}
+.story img{width:100%;height:100%;object-fit:cover;display:block}
+.story figure{position:relative}.story figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font:400 10px/1.3 "JetBrains Mono",monospace;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.story .era{font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.story h4{margin-top:calc(14*var(--u));font-weight:600;font-size:max(24px,calc(40*var(--u)));line-height:1.05;letter-spacing:-.035em}
+.story p{margin-top:calc(16*var(--u));font-size:max(15px,calc(18*var(--u)));line-height:1.45;max-width:30em}
+.specs{display:grid;grid-template-columns:1.3fr 1fr;gap:calc(60*var(--u));padding:calc(110*var(--u)) calc(22*var(--u)) calc(90*var(--u));align-items:start;align-content:center}
+.specs p{font-size:max(17px,calc(24*var(--u)));line-height:1.18;letter-spacing:-.025em;max-width:19em}
+.specs ul{list-style:none;margin-top:calc(28*var(--u));max-width:34em}
+.specs li{display:grid;grid-template-columns:2.2em 1fr;padding:calc(11*var(--u)) 0;border-top:1px solid var(--line);font-size:max(13.5px,calc(15.5*var(--u)));line-height:1.35;color:var(--ink)}
+.specs li:before{content:counter(li,decimal-leading-zero);counter-increment:li;font:400 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;color:var(--dim);padding-top:3px}
+.specs ul{counter-reset:li}
+.specs li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.06em;margin-left:6px;white-space:nowrap}
+.specs li a:hover{text-decoration:underline}
+.specs dl{font-size:max(12px,calc(13.5*var(--u)))}
+.specs dl div{display:flex;justify-content:space-between;gap:20px;padding:calc(12*var(--u)) 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--dim);font:400 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;white-space:nowrap}.specs dd{font-weight:600;text-align:right}
+.bigs{display:flex;flex-direction:column;justify-content:center;padding:calc(110*var(--u)) calc(22*var(--u)) calc(90*var(--u))}
+.bigs h3{font-weight:600;font-size:min(calc(172*var(--u)),12.2vw);letter-spacing:-.055em;line-height:1;white-space:nowrap;width:max-content;max-width:none}
+.bigs .row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:calc(60*var(--u));align-items:end}
+.bigs .kind{font-size:calc(58*var(--u));letter-spacing:-.04em;font-weight:400}
+.bigs .long{font-size:max(16px,calc(22*var(--u)));line-height:1.2;letter-spacing:-.02em;max-width:22em;justify-self:end}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(22*var(--u));margin-top:calc(60*var(--u))}
+.stats div{border-top:1px solid var(--line);padding-top:calc(12*var(--u))}
+.stats span{font:400 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;color:var(--dim)}
+.stats b{display:block;font-weight:500;font-size:calc(64*var(--u));letter-spacing:-.04em;margin-top:calc(8*var(--u))}
+.extra:empty{display:none}
+.extra{display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;gap:calc(40*var(--u));align-items:center}
+.extra figure{aspect-ratio:16/10;overflow:hidden;border-radius:4px}.extra img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.extra small{font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.extra h4{margin-top:calc(10*var(--u));font-weight:600;font-size:max(24px,calc(40*var(--u)));letter-spacing:-.035em}
+.extra p{margin-top:calc(12*var(--u));font-size:max(15px,calc(18*var(--u)));line-height:1.45;max-width:30em}
+.nextbook{display:block;margin-top:calc(90*var(--u));font:500 max(11px,calc(12*var(--u))) "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--dim)}
+.nextbook:hover{color:var(--ink)}
+.load{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;font:400 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--dim);transition:opacity .6s,visibility 0s .6s}
+.load.done{opacity:0;visibility:hidden}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ :root{--u:min(100vw/430,1.15px)}
+ .top{left:14px;top:14px;gap:12px}.top .hidem{display:none}
+ .midbtn{display:none}.right{right:12px;top:10px}
+ .meta{left:14px;bottom:106px;gap:10px;flex-wrap:wrap;right:14px;white-space:normal}
+ .title{left:13px;bottom:58px;font-size:min(11.2vw,46px)}
+ .desc{display:none}.arrows{right:14px;bottom:12px}
+ .ruler{top:auto;bottom:150px;left:10px;transform:rotate(2deg)}.ruler span{width:34px}
+ .back{left:14px;bottom:12px}.brand{left:14px;top:50px;height:28px}.more{bottom:8px;right:8px;width:80px;height:80px}
+ .tabs{left:auto;right:12px;top:46px;transform:none}.pcount{left:auto;right:14px;top:52px;transform:none}.pcount span{display:none}.rail{display:none}
+ .chead{padding:110px 16px 30px}.crow{flex-direction:column;align-items:flex-start}.stack{padding:0 10px 10vh}
+ .bk{top:calc(92px + var(--i)*8px);min-height:auto;padding:16px 16px 20px;border-radius:18px;margin-bottom:5vh}
+ .bk .chd{flex-direction:column;align-items:flex-start}.pills{justify-content:flex-start}
+ .cbody{grid-template-columns:1fr;gap:16px;padding-top:14px}.cside figure{display:none}.num{font-size:52px}.bk h3{margin-top:10px}.bk p{margin-top:10px;font-size:15px}.bk .open{margin-top:18px}
+ .play h2{font-size:30px}.play,.specs,.bigs,.extraSec{padding:96px 16px 80px}
+ .specs{grid-template-columns:1fr;gap:26px}
+ .bigs .row{grid-template-columns:1fr;gap:18px;margin-top:30px}.bigs .kind{font-size:34px}.bigs .long{justify-self:start}
+ .stats b{font-size:34px}.extra{grid-template-columns:1fr;gap:16px}
+ .story{padding:0 16px}.story figure{height:38svh}.extra figure{max-height:40svh}.specs li{padding:8px 0}.story article{grid-template-columns:1fr;gap:18px;padding:96px 0 80px}.story article:nth-child(even) figure{order:0}
+}
+@media (min-width:821px) and (min-aspect-ratio:1/1){.story,.specs,.bigs,.extraSec{padding-right:calc(22*var(--u) + 44px)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Sundram Khorana with nine books orbiting him. Use the arrow keys to bring a book to the front and press Enter to open it."></canvas>
+<div class="load" id="load">SUNDRAM KHORANA</div>
+
+<header class="ui top"><b>SUNDRAM KHORANA</b><button id="bIndex">Index</button><button id="bContact" class="hidem">Contact</button></header>
+<div class="ui tabs browse" role="group" aria-label="View"><button id="tBooks" aria-pressed="true">Books</button><button id="tCards" aria-pressed="false">Summaries</button></div>
+<div class="ui right"><button class="round browse hidem" id="bFull" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="seg browse" role="group" aria-label="Motion"><button id="vOrbit" aria-pressed="true">Orbit</button><button id="vHold" aria-pressed="false">Hold</button></div><button class="round" id="bShuffle" aria-label="Random book"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button></div>
+
+<div class="tag" id="tag"><span class="t1" id="t1"></span><button class="t2" id="t2"></button></div>
+<div class="ui ruler browse" id="ruler" aria-hidden="true"></div>
+<div class="ui meta browse" id="meta"></div>
+<h1 class="ui title browse" id="title"></h1>
+<p class="ui desc browse" id="desc"></p>
+<div class="ui arrows browse"><button id="prev" aria-label="Previous book"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Next book"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+
+<div class="ui brand only-detail" id="dBrand" aria-hidden="true"></div>
+<button class="ui back only-detail" id="back">← Back to the orbit</button>
+<div class="ui prog only-detail" aria-hidden="true"><i id="progBar"></i></div>
+<div class="ui pcount only-detail" id="pcount" aria-live="polite"></div>
+<nav class="ui rail only-detail" id="rail" aria-label="Sections in this book"></nav>
+<button class="ui more only-detail" id="more" aria-label="Scroll to the next section"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ringPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#ringPath" id="ringText" textLength="236">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text></svg><b class="core"><span><i>↓</i></span></b></button>
+
+<main class="dwrap" id="dwrap">
+  <section id="dHero" aria-label="The book. Click it to open the cover."></section>
+  <section class="story" id="dStory"></section>
+  <section class="specs" data-name="The work"><div><p id="dDesc" class="rv"></p><ul id="dAch"></ul></div><dl id="dSpecs"></dl></section>
+  <section class="bigs" data-name="In numbers"><h3 id="dBig"></h3><div class="stats" id="dStats"></div><button class="nextbook rv" id="dNext"></button></section>
+  <section class="extraSec"><div class="extra" id="dExtra"></div></section>
+</main>
+
+<section class="cards" id="cards" aria-hidden="true" aria-label="Every book in brief">
+  <header class="chead"><small>✦ AT A GLANCE</small><h2>Every book,<br>in brief.</h2><div class="crow"><p>No time to open nine books? Here is each one in a few lines. Open any card for the full story.</p><span class="cnt">(09)</span></div></header>
+  <div class="marq" aria-hidden="true"><div id="marq"></div></div>
+  <div class="stack" id="stack"></div>
+  <footer class="cfoot"><button id="cTop">BACK TO THE TOP ↑</button><button id="cOrbit">BACK TO THE ORBIT</button></footer>
+</section>
+
+<div class="sheet" id="sIndex" aria-hidden="true"><button class="x">CLOSE ×</button><ol id="idx"></ol></div>
+<div class="sheet" id="sContact" aria-hidden="true"><button class="x">CLOSE ×</button><div class="card"><small>CONTACT</small>Happy to talk. The quickest ways to reach me are below.<a href="mailto:sundram.khorana2027@mastersunion.org">sundram.khorana2027@mastersunion.org</a><a href="https://www.linkedin.com/in/sundram-khorana" target="_blank" rel="noopener">linkedin.com/in/sundram-khorana ↗</a><a href="files/Sundram_Khorana_Resume.pdf" download>Download resume ↓</a></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the nine books (all facts from Sundram's CV, resumes and interview) ----------
+   logo: file in logos/. lm (how it sits on the cover): native = as is, tint = one colour in the book's ink,
+   dark2light = dark parts turned white (for dark covers). */
+const B=[
+ {id:'about',mark:'About me',t:'Sundram Khorana',a:'Curious by nature, disciplined by boarding school',y:'My story',place:'Jammu & Kashmir',c:'#141A2A',ink:'#E9DCC0',kind:'Who I am',th:.2,photo:true,
+  tag:'mountains, boarding school and Barça',
+  d:'I grew up in the mountains of Jammu & Kashmir, went to boarding school in Shimla and finished school in Varanasi. These are the places that made me.',
+  story:[
+   {era:'Childhood',place:'Jammu & Kashmir',title:'My first balance sheet was my grandfather’s.',img:'img/jk-mountains.jpg',text:'I grew up in a family business in Jammu & Kashmir, a curious kid who asked too many questions. From the age of twelve I spent my winter breaks from boarding school working through the business accounts with my grandfather. And I’ve been obsessed with football, and FC Barcelona, for as long as I can remember.'},
+   {era:'School · through Class 10',place:'Bishop Cotton School, Shimla',title:'A fair ground, where skill was the only currency.',img:'img/bishop-cotton.jpg',text:'Boarding school taught me independence and the value of money. Everyone starts level there, and the only thing that sets you apart is what you can do. I was Student of the Year three years running, in Class 8, 9 and 10, captained the Under-16 cricket, basketball and hockey teams, and played state-level basketball for Shimla district.'},
+   {era:'School · Class 12',place:'Rajghat Besant School, Varanasi',title:'From the mountains to the banks of the Ganga.',img:'img/rajghat.jpg',text:'I finished Class 12 at Rajghat Besant School in Varanasi, a long way from the snow I grew up with.'}],
+  ach:['Grew up in a family business in Jammu &amp; Kashmir and kept its accounts with my grandfather from age twelve','Student of the Year three years running at Bishop Cotton School, Shimla','Captained the Under-16 cricket, basketball and hockey teams; state-level basketball for Shimla district','Played the lead in A Midsummer Night’s Dream and debated through college','Outside work: scuba diving, football and FC Barcelona'],
+  specs:[['Grew up','Jammu & Kashmir'],['School','Bishop Cotton, Shimla'],['Class 12','Rajghat Besant, Varanasi'],['College','Symbiosis, Pune'],['Now','Masters’ Union, Gurgaon'],['Email','sundram.khorana2027@mastersunion.org']],
+  stats:[['Years in finance','4+'],['ACCA exams cleared','13/13'],['Trader ranking','Top 10%']],
+  extra:{label:'Off the clock',title:'Scuba diving',img:'img/scuba.jpg',text:'Of everything I do outside work, this is the one I enjoy most. Under water it is quiet and slow, and all your attention goes on breathing and looking around. No screens, no prices. It isn’t serious, just the thing I keep coming back to.'},
+  long:'The rest of the books are the work. This one is where it comes from.',
+  ex:'Most people meet finance in a lecture hall. I met it at twelve, across a ledger from my grandfather, on winter breaks from boarding school in the hills.'},
+ {id:'symbiosis',logo:'symbiosis.svg',lm:'tint',mark:'Symbiosis',t:'Symbiosis',a:'B.Com in Accounting & Finance',y:'2018–2021',place:'Pune',c:'#B3121D',ink:'#FFFFFF',kind:'College',th:.18,
+  tag:'two degrees at once, and a stage',
+  d:'A B.Com in Accounting & Finance at Symbiosis College of Arts and Commerce, taken alongside the full ACCA qualification.',
+  ach:['8.98/10 CGPA, in the top 5th percentile of a batch of 792','President of the Effective Communication Club: onboarded 30+ students and designed its curriculum','Played the lead in Shakespeare’s A Midsummer Night’s Dream; active in the debating club','Finance intern at Hero MotoCorp (2019): reconciled 300+ suspense entries, surfaced ₹3L+ in expenses and won a PPO','Co-founded Instaboi (2021), a phone-sensing drone pitched to Y Combinator, VCs and HNIs, and shut it down when COVID broke the supply chain'],
+  specs:[['Institution','Symbiosis College of Arts & Commerce'],['Degree','B.Com, Accounting & Finance'],['Years','2018–2021'],['City','Pune'],['CGPA','8.98 / 10']],
+  stats:[['CGPA','8.98'],['Batch size','792'],['Students onboarded','30+']],
+  long:'Discipline from boarding school turned into capacity: two qualifications, a club, a stage and a startup in the same three years.',
+  ex:'Boarding school taught me discipline, and once you are disciplined there is always time for something more. So I did a B.Com and the ACCA at the same time, ran the communication club, played the lead in a Shakespeare play and spent a summer reconciling ledgers at Hero MotoCorp.'},
+ {id:'acca',logo:'acca.svg',lm:'native',noWater:true,mark:'ACCA',t:'ACCA',a:'ACCA Affiliate',y:'2018–2021',place:'Global qualification',c:'#FFFFFF',ink:'#D50032',kind:'Qualification',th:.15,
+  tag:'thirteen papers, one attempt each',
+  d:'The Association of Chartered Certified Accountants qualification: every exam cleared on the first attempt.',
+  ach:['Cleared all 13 ACCA exams on the first attempt','Finished in the top 5% of a batch of 100','Built depth in IAS and IFRS accounting, audit, fund management and investment analysis','Completed the ACCA Ethics &amp; Professional Skills Module'],
+  specs:[['Body','ACCA'],['Status','Affiliate'],['Exams','13 of 13, first attempt'],['Ranking','Top 5% of 100'],['Completed','2021']],
+  stats:[['Exams cleared','13/13'],['Attempts per exam','1'],['Batch ranking','Top 5%']],
+  long:'The grammar of finance: reporting, audit, tax and financial management, learned properly once.',
+  ex:'Thirteen papers, every one cleared on the first attempt. Reporting, audit, tax, financial management. It is the grammar I still use for everything else.'},
+ {id:'ey',logo:'ey.svg',lm:'dark2light',mark:'EY',t:'Ernst & Young',a:'Audit Intern',y:'Aug–Dec 2021',place:'Noida',c:'#2E2E38',ink:'#FFE600',kind:'Internship',th:.13,
+  tag:'one of three kept from eight',
+  d:'US healthcare audit with the onshore team, working across a portfolio of eleven companies.',
+  ach:['Partnered with the onshore US healthcare audit team on an 11-company portfolio','Ran audit procedures, flagged anomalies and finalised observations with the engagement manager','Converted to full-time: one of only 3 interns out of 8 in the healthcare division'],
+  specs:[['Firm','Ernst & Young (Big Four)'],['Role','Audit Intern'],['Practice','US healthcare audit'],['Period','Aug–Dec 2021'],['City','Noida']],
+  stats:[['Companies audited','11'],['Interns converted','3 of 8'],['Months','5']],
+  long:'My first Big Four desk, and the first time a finding I raised changed a decision.',
+  ex:'My first Big Four desk. I sat with the onshore US healthcare audit team, ran procedures across eleven companies and learned how a finding becomes a decision. They kept three of the eight of us. I was one.'},
+ {id:'kpmg',logo:'kpmg.svg',lm:'tint',mark:'KPMG',t:'KPMG',a:'Tax Associate',y:'May 2022–Jul 2023',place:'Bangalore',c:'#00338D',ink:'#FFFFFF',kind:'Big Four, UK tax',th:.17,
+  tag:'eighty-eight clients, eighty-eight deadlines',
+  d:'End-to-end UK tax for a live book of 88 corporate clients: computation, accounting and advisory.',
+  ach:['Owned tax computation, accounting and advisory for 88 UK corporate clients','Reviewed capital allowances and R&amp;D claims to maximise reliefs within HMRC rules','Ran client inductions and trained new joiners across the KPMG UK and KGS teams','Won the Best Team Award, Public University Cluster, FY2022','Recommended for Best Associate of the Month three months running in busy season','Identified new revenue opportunities and pitched them to the senior engagement manager'],
+  specs:[['Firm','KPMG (Big Four)'],['Role','Tax Associate'],['Practice','UK corporate tax'],['Period','May 2022–Jul 2023'],['City','Bangalore']],
+  stats:[['UK clients','88'],['Team award','FY2022'],['Months recommended','3']],
+  long:'A client book is a set of promises. This is where I learned to keep eighty-eight of them at once.',
+  ex:'Eighty-eight UK clients, each with its own deadline. I owned their tax from computation to advice, trained the people who joined after me, and learned that a client book is really a set of promises.'},
+ {id:'futures',logo:'futures.svg',lm:'native',mark:'Futures First',t:'Futures First',a:'Market Analyst',y:'Jul 2023–Feb 2026',place:'Hyderabad',c:'#0E1B2E',ink:'#F2D34B',kind:'Proprietary trading',th:.22,
+  tag:'live risk, every single day',
+  d:'Commodities and derivatives on a proprietary trading desk: research, strategy, execution and risk.',
+  ach:['Ranked in the top 10 percentile of traders firm-wide within two years, across the branch’s 17-year history','Promoted from Trainee to Analyst in 6 months','Ran 150+ strategies across softs and metals on a USD 100–150K daily margin','Analysed 15 years of macro and micro commodity data; calculated inter-market hedge ratios with Bloomberg and Reuters','Sized positions and stops on volatility and correlation, keeping daily drawdown under $10K at 1:2 risk-reward','Built DCF, comparable-company and back-tested models in Excel and Python; mentored new trainees'],
+  specs:[['Firm','Futures First'],['Role','Market Analyst'],['Desk','Commodities & derivatives'],['Period','Jul 2023–Feb 2026'],['City','Hyderabad']],
+  stats:[['Trader ranking','Top 10%'],['Strategies run','150+'],['To promotion','6 months']],
+  long:'Real money, real risk and no hiding: the place that taught me emotional control.',
+  ex:'Trading taught me discipline and emotional control under real risk. The screens do not care how you feel, only what you decide. Within two years I was in the top ten percent of traders in the branch’s seventeen-year history.'},
+ {id:'prime',mark:'Prime Roadlines',t:'Prime Roadlines',a:'Operations Lead',y:'Feb 2026–Jun 2026',place:'Jammu & Kashmir',c:'#E2711D',ink:'#13286B',stripe:true,cimg:'img/tanker-ladakh.jpg',kind:'Fuel logistics, family business',th:.16,
+  tag:'twenty tankers and a Leh-Ladakh tender',
+  d:'Prime Roadlines, the family’s oil and fuel transport business: I ran its operations before the MBA.',
+  ach:['Coordinated a fleet of 20 oil tankers across drivers, petrol pumps and Indian Oil officials','Managed the Indian Oil tender for Leh-Ladakh: planning, driver recruitment, verification and bidding','Saved about ₹2.5L over 4 months','First kept these accounts at age twelve, alongside my grandfather'],
+  specs:[['Company','Prime Roadlines'],['Business','Oil & fuel transport'],['Role','Operations Lead'],['Period','Feb 2026–Jun 2026'],['Region','Jammu & Kashmir, Ladakh']],
+  stats:[['Tankers','20'],['Saved (about)','₹2.5L'],['Over','4 months']],
+  story:[{era:'Feb–Jun 2026',place:'Jammu & Kashmir to Ladakh',title:'Twenty tankers and a Leh-Ladakh tender.',img:'img/tanker-ladakh.jpg',credit:'An Indian Oil fuel truck on the way to Ladakh. Photo: John Hill, Wikimedia Commons, CC BY-SA 4.0 (number plate blurred)',text:'I coordinated a fleet of twenty oil tankers with drivers, petrol pumps and Indian Oil officials, and put together the Indian Oil tender for Leh-Ladakh: planning, driver recruitment, verification and the bid.'}],
+  long:'Operations is finance with the engine running.',
+  ex:'I grew up around this business. I went back before my MBA to run a fleet of twenty oil tankers, sit across from Indian Oil officials and put together a tender bid for Leh-Ladakh. Operations is finance with the engine running.'},
+ {id:'mu',logo:'mu.png',lm:'native',mark:'Masters’ Union',t:'Masters’ Union',a:'PGP, Technology & Business Management',y:'Class of 2027',place:'Gurgaon',c:'#0A0A0A',ink:'#FFFFFF',kind:'Postgraduate',th:.18,
+  tag:'learning to lead the room',
+  d:'A postgraduate programme in technology and business management, after real market experience.',
+  ach:['Manoj Kohli Scholarship (25% tuition) for academic and professional excellence','1st prize, Masters’ Union Startup Weekend','14th of 2000+ at the MnAnalyse 2026 M&amp;A case competition, IIT Guwahati','Led the team behind Veeray, a luxury glassware store: ₹9L+ in sales across 8 audited trade weeks','Finalist at Demo Day, pitching the brand KYND to VCs'],
+  specs:[['Institution','Masters’ Union'],['Programme','PGP, Tech & Business Mgmt'],['Class of','2027'],['City','Gurgaon'],['Scholarship','Manoj Kohli, 25%']],
+  stats:[['Scholarship','25%'],['M&A case rank','14/2000+'],['Veeray sales','₹9L+']],
+  long:'Real market exposure first, then the classroom: sharpening fundamentals and learning to lead teams.',
+  ex:'I wanted real market exposure before sitting in rooms with people far more experienced than me. Masters’ Union is where I am sharpening the fundamentals and learning to lead teams.'},
+ {id:'projects',mark:'Projects',t:'Projects',a:'Models, cases and research',y:'2025–2026',place:'Open the files',c:'#E8E0D0',ink:'#1B1712',kind:'The work',th:.24,
+  tag:'six files you can open',
+  d:'The models and decks behind the claims. Each one opens or downloads.',
+  ach:['Embassy Office Parks REIT: a 16-sheet DCF on India’s largest office REIT, ending in a Sell rating <a href="files/embassy-reit-dcf.xlsx" download>MODEL ↓</a>','Adani Green Energy: project finance model with debt schedule, IRR and sensitivities <a href="files/adani-green-project-finance.xlsx" download>MODEL ↓</a>','Should Ditto merge with CoverGrid? MnAnalyse 2026, IIT Guwahati, placed 14th of 2000+ <a href="files/ditto-covergrid-mna.pdf" target="_blank" rel="noopener">DECK ↗</a>','LUNA: launch plan for a women’s hormonal-health drink, with K-means segmentation <a href="files/luna-launch-plan.pdf" target="_blank" rel="noopener">DECK ↗</a>','Pepperfry, Keeping the Promise: customer-journey study across Delhi NCR stores <a href="files/pepperfry-keeping-the-promise.pdf" target="_blank" rel="noopener">DECK ↗</a>','goSTOPS JAS 90: live case at Masters’ Union. A go-to-market plan to turn July–September, the network’s slowest season, into a reason to travel: need gap, segmentation, positioning, 7P mix and a launch roadmap with go/no-go metrics <a href="files/gostops-jas90-gtm.pdf" target="_blank" rel="noopener">DECK ↗</a>'],
+  specs:[['Valuation','Embassy REIT DCF'],['Modelling','Adani Green PF'],['M&A','Ditto × CoverGrid'],['Strategy','LUNA, Pepperfry'],['Go-to-market','goSTOPS JAS 90']],
+  stats:[['Files','6'],['M&A case rank','14/2000+'],['REIT call','Sell']],
+  long:'Valuation, project finance, M&A and go-to-market work, built in Excel and presented in decks.',
+  ex:'Models, decks and cases I built. A DCF on India’s largest office REIT that ended in a Sell call. A project finance model for a renewable asset. A merger case that placed fourteenth of two thousand. Open any of them.'}];
+const N=B.length,W0=1,H0=1.5,STEP=Math.PI*2/N,FRONT=Math.PI/2;
+
+/* ---------- renderer ---------- */
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setClearColor(0x000000);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.35,10);cam.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,.62));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-3,5,7);scene.add(key);
+const rim=new THREE.DirectionalLight(0xbfd4ff,1.5);rim.position.set(6,2,-5);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffe9d0,.55);fill.position.set(5,-3,6);scene.add(fill);
+let W=1,H=1,PX=1,small=false;
+function size(){W=innerWidth;H=innerHeight;small=W<821||W<=H;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();PX=2*10*Math.tan(cam.fov*Math.PI/360)/H;orbitLine()}
+
+/* ---------- canvas textures ---------- */
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+function canvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return c}
+function wrap(x,text,maxW){const out=[];let line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+const plain=s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+const edgeTex=tex(canvas(64,512,(x,w,h)=>{x.fillStyle='#EFE7D6';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=2){x.fillStyle=`rgba(120,100,70,${.10+Math.random()*.22})`;x.fillRect(i,0,1,h)}}));
+const edgeTexH=tex(canvas(512,64,(x,w,h)=>{x.fillStyle='#EFE7D6';x.fillRect(0,0,w,h);for(let i=0;i<h;i+=2){x.fillStyle=`rgba(120,100,70,${.10+Math.random()*.22})`;x.fillRect(0,i,w,1)}}));
+const portraitImg=new Image();portraitImg.src='img/portrait.jpg';
+/* cover: a logo if logos/<id>.png exists, the portrait for "About me", otherwise a name mark */
+function paintCover(x,w,h,b,i,logo){x.clearRect(0,0,w,h);x.fillStyle=b.c;x.fillRect(0,0,w,h);
+  x.fillStyle=b.ink;x.globalAlpha=.75;x.font='500 20px "JetBrains Mono",monospace';x.textBaseline='alphabetic';x.textAlign='left';x.textAlign='right';x.fillText(String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'),w-48,64);x.globalAlpha=1;x.textAlign='center';
+  if(b.photo&&portraitImg.complete&&portraitImg.naturalWidth){const bw=w-96,bh=520,s=Math.max(bw/portraitImg.naturalWidth,bh/portraitImg.naturalHeight),iw=portraitImg.naturalWidth*s;x.save();x.beginPath();x.rect(48,110,bw,bh);x.clip();x.drawImage(portraitImg,48+(bw-iw)/2,110,iw,portraitImg.naturalHeight*s);x.restore()}
+  else if(b.cimgEl&&b.cimgEl.naturalWidth){const im=b.cimgEl,bw=w-96,bh=330,s=Math.max(bw/im.naturalWidth,bh/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.save();x.beginPath();x.rect(48,110,bw,bh);x.clip();x.drawImage(im,48+(bw-iw)/2,110+(bh-ih)/2,iw,ih);x.restore();
+    x.fillStyle=b.ink;let fs=78;x.font=`600 ${fs}px "Inter Tight",sans-serif`;while(x.measureText(b.mark).width>w-96&&fs>40){fs-=2;x.font=`600 ${fs}px "Inter Tight",sans-serif`}x.fillText(b.mark,w/2,535)}
+  else if(logo){const lw=logo.width,lh=logo.height,bw=w-140,bh=330,s=Math.min(bw/lw,bh/lh);x.drawImage(logo,(w-lw*s)/2,205+(bh-lh*s)/2,lw*s,lh*s)}
+  else{let fs=200;x.font=`600 ${fs}px "Inter Tight",sans-serif`;const words=b.mark.split(' ');const lines=words.length>1&&x.measureText(b.mark).width>w-110?words:[b.mark];const widest=()=>Math.max(...lines.map(l=>x.measureText(l).width));while(widest()>w-110&&fs>40){fs-=4;x.font=`600 ${fs}px "Inter Tight",sans-serif`}const lh=fs*.95,top=400-(lines.length-1)*lh/2;x.fillStyle=b.ink;lines.forEach((l,k)=>x.fillText(l,w/2,top+k*lh+fs*.35))}
+  if(b.stripe){x.fillStyle=b.ink;x.fillRect(0,h-262,w,12);x.fillStyle='#FFFFFF';x.fillRect(0,h-250,w,30);x.fillStyle=b.ink;x.fillRect(0,h-220,w,6)}
+  x.fillStyle=b.ink;x.fillRect(48,h-190,w-96,2);x.textAlign='left';x.font='600 34px "Inter Tight",sans-serif';let y=h-140;for(const l of wrap(x,b.a,w-96).slice(0,2)){x.fillText(l,48,y);y+=40}x.globalAlpha=.75;x.font='500 20px "JetBrains Mono",monospace';x.fillText(b.y.toUpperCase()+' · '+b.place.toUpperCase(),48,h-48);x.globalAlpha=1}
+function spineTex(b){return tex(canvas(160,1024,(x,w,h)=>{x.fillStyle=b.c;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.07)';x.fillRect(0,0,10,h);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(w-12,0,12,h);
+  x.save();x.translate(w/2,60);x.rotate(Math.PI/2);x.fillStyle=b.ink;x.textBaseline='middle';let fs=62;x.font=`600 ${fs}px "Inter Tight",sans-serif`;while(x.measureText(b.mark).width>560&&fs>26){fs-=2;x.font=`600 ${fs}px "Inter Tight",sans-serif`}x.fillText(b.mark,0,0);
+  x.font='500 24px "JetBrains Mono",monospace';x.globalAlpha=.85;const s=b.y.toUpperCase(),aw=x.measureText(s).width;x.fillText(s,h-140-aw,0);x.restore();
+  x.fillStyle=b.ink;x.fillRect(w/2-22,h-70,44,5);x.font='600 22px "Inter Tight",sans-serif';x.textAlign='center';x.fillText('SK',w/2,h-28)}))}
+function backTex(b){return tex(canvas(600,900,(x,w,h)=>{x.fillStyle=b.c;x.fillRect(0,0,w,h);x.fillStyle=b.ink;x.font='600 30px "Inter Tight",sans-serif';let y=120;for(const l of wrap(x,'“'+b.tag.charAt(0).toUpperCase()+b.tag.slice(1)+'.”',w-140)){x.fillText(l,70,y);y+=40}
+  x.globalAlpha=.86;x.font='400 23px "Inter Tight",sans-serif';y+=34;for(const l of wrap(x,b.d,w-140)){x.fillText(l,70,y);y+=33}y+=18;for(const l of wrap(x,b.long,w-140)){x.fillText(l,70,y);y+=33}
+  x.globalAlpha=1;x.font='500 18px "JetBrains Mono",monospace';x.fillText('SUNDRAM KHORANA · '+b.y.toUpperCase(),70,h-52)}))}
+function pageTex(b){return tex(canvas(600,900,(x,w,h)=>{x.fillStyle='#F4EEDF';x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,90,0);g.addColorStop(0,'rgba(60,40,20,.28)');g.addColorStop(1,'rgba(60,40,20,0)');x.fillStyle=g;x.fillRect(0,0,90,h);
+  x.fillStyle='#1b1712';x.textAlign='center';x.font='500 20px "JetBrains Mono",monospace';x.fillText(b.a.toUpperCase().slice(0,40),w/2,190);x.font='600 54px "Inter Tight",sans-serif';let y=300;for(const l of wrap(x,b.t,w-150)){x.fillText(l,w/2,y);y+=60}
+  x.fillRect(w/2-20,y+20,40,2);x.font='500 17px "JetBrains Mono",monospace';x.fillText(b.y,w/2,h-96)}))}
+/* logos: one version for the cover, one single-colour version (book ink) for the page */
+function logoCanvases(b,img){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,sc=1000/Math.max(iw,ih),w=Math.round(iw*sc),h=Math.round(ih*sc);
+  const base=canvas(w,h,x=>x.drawImage(img,0,0,w,h));
+  const tint=col=>canvas(w,h,x=>{x.drawImage(base,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,w,h)});
+  let cover=base;if(b.lm==='tint')cover=tint(b.ink);
+  if(b.lm==='dark2light')cover=canvas(w,h,x=>{x.drawImage(base,0,0);const d=x.getImageData(0,0,w,h),a=d.data;for(let k=0;k<a.length;k+=4)if(a[k]<110&&a[k+1]<110&&a[k+2]<110){a[k]=a[k+1]=a[k+2]=255}x.putImageData(d,0,0)});
+  const mono=tint(b.ink);return{cover,mono,coverURL:cover.toDataURL('image/png')}}
+const innerTex=tex(canvas(8,8,x=>{x.fillStyle='#E9E1CF';x.fillRect(0,0,8,8)}));
+
+/* ---------- books ---------- */
+const mat=o=>new THREE.MeshPhysicalMaterial({roughness:.62,metalness:0,clearcoat:.28,clearcoatRoughness:.5,...o});
+const paper=o=>new THREE.MeshStandardMaterial({roughness:.95,...o});
+const covers=[];
+function makeBook(b,i){const g=new THREE.Group(),d=b.th,t=.014,edge=mat({color:new THREE.Color(b.c)});
+  if(b.cimg){const ci=new Image();ci.onload=()=>{b.cimgEl=ci;paintCover(cc.getContext('2d'),600,900,b,i,null);cover.needsUpdate=true};ci.src=b.cimg}
+  const cc=canvas(600,900,(x,w,h)=>paintCover(x,w,h,b,i,null)),cover=tex(cc);covers[i]={cc,cover,b,i};
+  if(b.logo){const li=new Image();li.onload=()=>{const L=logoCanvases(b,li);b.L=L;paintCover(cc.getContext('2d'),600,900,b,i,L.cover);cover.needsUpdate=true;if(mode==='detail'&&active===i)brand(b)};li.src='logos/'+b.logo}
+  const inner=paper({map:innerTex});
+  const front=new THREE.Mesh(new THREE.BoxGeometry(W0,H0,t),[edge,edge,edge,edge,mat({map:cover}),inner]);front.position.set(W0/2,0,0);
+  const hinge=new THREE.Group();hinge.position.set(-W0/2,0,d/2-t/2);hinge.add(front);g.add(hinge);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(W0,H0,t),[edge,edge,edge,edge,inner,mat({map:backTex(b)})]);back.position.z=-d/2+t/2;g.add(back);
+  const spine=new THREE.Mesh(new THREE.BoxGeometry(t,H0,d),[inner,mat({map:spineTex(b)}),edge,edge,edge,edge]);spine.position.x=-W0/2+t/2;g.add(spine);
+  const pd=d-2*t-.004,pages=new THREE.Mesh(new THREE.BoxGeometry(W0-.05,H0-.06,pd),[paper({map:edgeTex}),paper({color:0xe9e1cf}),paper({map:edgeTexH}),paper({map:edgeTexH}),paper({map:pageTex(b)}),paper({color:0xe9e1cf})]);pages.position.x=-.012;g.add(pages);
+  g.userData={i,hinge,open:0,openTo:0,fall:new THREE.Vector3((Math.random()-.5)*5,-(7+Math.random()*5),(Math.random()-.5)*4),fq:new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*3,Math.random()*3,Math.random()*3)),hover:0};
+  g.traverse(o=>{if(o.isMesh)o.userData.book=i});scene.add(g);return g}
+
+/* ---------- the portrait at the centre ---------- */
+let portrait=null,orbit=null;
+function makePortrait(){const iw=portraitImg.naturalWidth,ih=portraitImg.naturalHeight;
+  const c=canvas(iw,ih,(x,w,h)=>{x.drawImage(portraitImg,0,0,w,h);x.globalCompositeOperation='destination-in';
+    const fade=(x0,y0,x1,y1,a,b)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(a,'#000');g.addColorStop(b,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)};
+    fade(0,0,w,0,.3,.7);fade(0,0,0,h,.12,.7);
+    const g=x.createRadialGradient(w/2,h*.38,w*.2,w/2,h*.45,h*.55);g.addColorStop(0,'#000');g.addColorStop(.65,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+  const m=new THREE.MeshBasicMaterial({map:tex(c),transparent:true,depthWrite:false,toneMapped:false});
+  portrait=new THREE.Mesh(new THREE.PlaneGeometry(iw/ih,1),m);portrait.userData.portrait=true;scene.add(portrait)}
+function orbitLine(){if(!orbit){orbit=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.12}));scene.add(orbit)}
+  const o=geo(),pts=[];for(let k=0;k<128;k++){const a=k/128*Math.PI*2;pts.push(new THREE.Vector3(o.rx*Math.cos(a),o.y0-o.tilt*Math.sin(a),o.rz*Math.sin(a)))}orbit.geometry.setFromPoints(pts)}
+/* the faint logo behind an open book */
+const water=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,opacity:0,toneMapped:false}));water.position.set(0,.35,-4);water.visible=false;scene.add(water);
+function brand(b){const el=$('#dBrand');
+  if(b.L){el.innerHTML=`<img src="${b.L.coverURL}" alt="">`;const t=new THREE.CanvasTexture(b.L.mono);t.colorSpace=THREE.SRGBColorSpace;if(water.material.map)water.material.map.dispose();water.material.map=t;water.material.needsUpdate=true;
+    const ar=b.L.mono.width/b.L.mono.height,hh=Math.min(6.2,(small?7:11)/ar);water.scale.set(hh*ar,hh,1);water.userData.on=!b.noWater}
+  else{el.textContent=b.mark;water.userData.on=false}}
+const geo=()=>small?{rx:1.75,rz:1.7,y0:-.15,tilt:.35,s:.62,ph:2.9,py:.15}:{rx:3.55,rz:2.3,y0:-.35,tilt:.55,s:.72,ph:3.9,py:.05};
+
+/* ---------- state ---------- */
+let theta=FRONT,thetaTo=FRONT,active=0,mode='browse',detail=0,dragRot=0,dragTo=0,dragVel=0,spin=0,started=false,books=[],hold=false,lastTouch=-1e9,clock=0;
+const q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),tq=new THREE.Quaternion(),tp=new THREE.Vector3(),ts=new THREE.Vector3();
+const angleOf=i=>theta+i*STEP;
+const thetaFor=(i,near)=>{let t=FRONT-i*STEP;t+=Math.round((near-t)/(Math.PI*2))*Math.PI*2;return t};
+function frontIndex(){let best=0,bv=-9;for(let i=0;i<N;i++){const s=Math.sin(angleOf(i));if(s>bv){bv=s;best=i}}return best}
+function rectOf(el){const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,h:r.height}}
+function place(dt){const kk=reduce?1:1-Math.exp(-dt*9),o=geo();
+  for(const g of books){const u=g.userData,a=angleOf(u.i),f=(Math.sin(a)+1)/2;
+    tp.set(o.rx*Math.cos(a),o.y0-o.tilt*Math.sin(a)+Math.sin(clock*1.1+u.i)*.04+u.hover*.08,o.rz*Math.sin(a));
+    e.set(-.06,Math.atan2(Math.cos(a),Math.sin(a))*.85,.05*Math.cos(a),'YXZ');tq.setFromEuler(e);
+    ts.setScalar(o.s*(.78+.42*f)*(1+u.hover*.06));
+    if(detail>0){if(u.i===active){const hh=H*(small?.5:.6),y=H*.5-scrollY;
+        v.set(0,-(y-H/2)*PX+.35,0);tp.lerp(v,detail);ts.setScalar(mix(ts.x,hh*PX/H0,detail));
+        e.set(.06,dragRot-.35,0,'YXZ');q.setFromEuler(e);tq.slerp(q,detail);u.openTo=u.wantOpen?1:0}
+      else{v.copy(tp).add(u.fall);tp.lerp(v,detail);tq.slerp(u.fq,detail*.6)}}
+    else u.openTo=0;
+    g.position.lerp(tp,kk);g.quaternion.slerp(tq,kk);g.scale.lerp(ts,kk);
+    u.open+=(u.openTo-u.open)*(reduce?1:1-Math.exp(-dt*5));u.hinge.rotation.y=-2.55*sm(u.open)}
+  if(portrait){portrait.scale.setScalar(o.ph*(1+.02*Math.sin(clock*.8)));portrait.position.set(mx*.12,o.py+Math.sin(clock*.9)*.03-detail*1.2,0);portrait.rotation.y=mx*.08;portrait.material.opacity=1-clamp(detail*2);portrait.visible=portrait.material.opacity>.01}
+  if(orbit)orbit.material.opacity=.12*(1-detail);
+  water.material.opacity=water.userData.on?.1*detail:0;water.visible=water.material.opacity>.005}
+
+/* ---------- interface ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ruler=$('#ruler');ruler.innerHTML=B.map((b,i)=>`<span class="has">${pad(i+1)}</span>`).join('');
+let scr=null;function scramble(el,text){if(reduce){el.textContent=text;return}const A='ABCDEFGHIKLMNOPRSTUVWXYZabcdefghiklmnoprstuvy';let f=0;cancelAnimationFrame(scr);const run=()=>{f++;const n=Math.min(text.length,Math.floor(f*1.4));let s=text.slice(0,n);for(let i=n;i<text.length;i++)s+=text[i]===' '?' ':A[(Math.random()*A.length)|0];el.textContent=s;if(n<text.length)scr=requestAnimationFrame(run)};run()}
+const fit=(el,text,max)=>{el.style.fontSize='';el.textContent=text;const w=el.scrollWidth;if(w>max)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*max/w+'px'};
+function show(i){active=i;const b=B[i];fit($('#title'),b.t,small?W-26:W*.56);scramble($('#title'),b.t);$('#meta').innerHTML=`<b>${pad(i+1)} / ${pad(N)}</b><span>${b.a}</span><span>${b.y}</span><span>${b.place}</span>`;$('#desc').textContent=b.d;
+  ruler.querySelectorAll('span').forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);if(on&&!s.firstElementChild)s.insertAdjacentHTML('beforeend','<i></i>');if(!on&&s.firstElementChild)s.firstElementChild.remove()});
+  if(mode==='browse'){$('#t1').textContent=b.tag;$('#t2').textContent='Open the book'}}
+const touch=()=>{lastTouch=performance.now()};
+function go(i){i=((i%N)+N)%N;thetaTo=thetaFor(i,thetaTo);touch()}
+function step(d){go(frontIndexAt(thetaTo)+d)}
+function frontIndexAt(t){let best=0,bv=-9;for(let i=0;i<N;i++){const s=Math.sin(t+i*STEP);if(s>bv){bv=s;best=i}}return best}
+let wheelT=0;
+addEventListener('wheel',ev=>{if(mode!=='browse'||sheetOpen()||cardsOn)return;ev.preventDefault();const d=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY;thetaTo-=d*.0026;touch();clearTimeout(wheelT);wheelT=setTimeout(()=>go(frontIndexAt(thetaTo)),160)},{passive:false});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(sheetOpen())closeSheets();else if(cardsOn)closeCards();else if(mode==='detail')leave();return}if(sheetOpen()||cardsOn)return;
+  if(mode==='browse'){if(ev.key==='ArrowRight'||ev.key==='ArrowDown'){ev.preventDefault();step(1)}if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'){ev.preventDefault();step(-1)}if(ev.key==='Enter'&&(document.activeElement===cv||document.activeElement===document.body))enter(frontIndex())}
+  else{if(ev.key==='ArrowRight')dragTo-=.5;if(ev.key==='ArrowLeft')dragTo+=.5;if(ev.key==='o')toggleOpen()}});
+function setHold(h){hold=h;$('#vOrbit').setAttribute('aria-pressed',!h);$('#vHold').setAttribute('aria-pressed',h);if(h)go(frontIndexAt(thetaTo))}
+$('#vOrbit').onclick=()=>setHold(false);$('#vHold').onclick=()=>setHold(true);
+$('#bShuffle').onclick=()=>{let i;do{i=(Math.random()*N)|0}while(i===active);if(mode==='detail'){leave();setTimeout(()=>go(i),350)}else go(i)};
+$('#bFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
+$('#idx').innerHTML=B.map((b,i)=>`<li><button data-i="${i}"><span>${pad(i+1)}</span>${b.t}<span>${b.y}</span></button></li>`).join('');
+const sheets=[$('#sIndex'),$('#sContact')],sheetOpen=()=>sheets.some(s=>s.classList.contains('open')),closeSheets=()=>sheets.forEach(s=>{s.classList.remove('open');s.setAttribute('aria-hidden',true)});
+const openS=s=>{closeSheets();s.classList.add('open');s.setAttribute('aria-hidden',false)};$('#bIndex').onclick=()=>openS(sheets[0]);$('#bContact').onclick=()=>openS(sheets[1]);
+sheets.forEach(s=>{s.onclick=ev=>{if(ev.target===s||ev.target.classList.contains('x'))closeSheets()}});
+$('#idx').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeSheets();const i=+b.dataset.i;if(mode==='detail'){leave();setTimeout(()=>{go(i);setTimeout(()=>enter(i),700)},350)}else{go(i);setTimeout(()=>enter(i),700)}});
+$('#t2').onclick=()=>{if(mode==='detail')toggleOpen();else enter(active)};
+
+/* ---------- pointer: hover pauses the orbit, click opens a book, drag spins ---------- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hoverI=-1,drag=null,mx=0;
+function pick(x,y){ndc.set(x/W*2-1,-(y/H*2-1));ray.setFromCamera(ndc,cam);const hits=ray.intersectObjects(portrait?[...books,portrait]:books,true);for(const h of hits){if(h.object.userData.book!==undefined)return h.object.userData.book;if(h.object.userData.portrait)return 0}return -1}
+cv.addEventListener('pointermove',ev=>{mx=ev.clientX/W*2-1;if(drag){const dx=ev.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(ev.clientY-drag.y));thetaTo=drag.t-dx/W*4.2;touch();return}
+  if(mode!=='browse')return;const i=ev.pointerType==='mouse'?pick(ev.clientX,ev.clientY):-1;if(i!==hoverI){hoverI=i;cv.classList.toggle('point',i>=0)}});
+cv.addEventListener('pointerleave',()=>{hoverI=-1;cv.classList.remove('point')});
+cv.addEventListener('pointerdown',ev=>{if(mode!=='browse')return;drag={x:ev.clientX,y:ev.clientY,t:thetaTo,m:0,i:pick(ev.clientX,ev.clientY)};cv.setPointerCapture(ev.pointerId)});
+const up=()=>{if(!drag)return;const d=drag;drag=null;if(d.m<7){if(d.i>=0){go(d.i);setTimeout(()=>enter(d.i),d.i===frontIndex()?0:650)}}else go(frontIndexAt(thetaTo))};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null});
+const dh=$('#dHero');let rd=null;
+dh.addEventListener('pointerdown',ev=>{rd={x:ev.clientX,r:dragTo,l:ev.clientX,t:performance.now(),v:0};dh.setPointerCapture(ev.pointerId)});
+dh.addEventListener('pointermove',ev=>{if(!rd)return;dragTo=rd.r+(ev.clientX-rd.x)/W*7;const n=performance.now();rd.v=(ev.clientX-rd.l)/W*7/Math.max(8,n-rd.t)*1000;rd.l=ev.clientX;rd.t=n});
+const rup=ev=>{if(!rd)return;const moved=Math.abs(ev.clientX-rd.x);if(moved<6){ndc.set(ev.clientX/W*2-1,-(ev.clientY/H*2-1));ray.setFromCamera(ndc,cam);if(ray.intersectObject(books[active],true).length)toggleOpen()}else dragVel=clamp(rd.v,-9,9);rd=null};dh.addEventListener('pointerup',rup);dh.addEventListener('pointercancel',rup);
+
+/* ---------- detail ---------- */
+/* theme the whole page in the open book's colours */
+const root=document.documentElement,bgNow=new THREE.Color(0x000000),bgTo=new THREE.Color(0x000000);
+function theme(b){if(b){root.style.setProperty('--bg',b.c);root.style.setProperty('--ink',b.ink);root.style.setProperty('--dim',`color-mix(in srgb, ${b.ink} 62%, ${b.c})`);root.style.setProperty('--line',`color-mix(in srgb, ${b.ink} 22%, transparent)`);root.style.setProperty('--soft',`color-mix(in srgb, ${b.ink} 12%, transparent)`);bgTo.set(b.c)}
+  else{['--bg','--ink','--dim','--line','--soft'].forEach(k=>root.style.removeProperty(k));bgTo.set(0x000000)}}
+function toggleOpen(){const u=books[active].userData;u.wantOpen=!u.wantOpen;if(u.wantOpen){dragTo=Math.round(dragTo/(Math.PI*2))*Math.PI*2+.5;dragVel=0}$('#t2').textContent=u.wantOpen?'Close the cover':'Open the cover'}
+function enter(i){if(mode!=='browse')return;mode='detail';active=i;show(i);const b=B[i],u=books[i].userData;theme(b);brand(b);root.classList.add('snapy');u.wantOpen=false;dragRot=dragTo=-Math.PI*2;dragVel=0;stopRead();hoverI=-1;cv.classList.remove('point');
+  $('#dDesc').textContent=b.d;$('#dAch').innerHTML=b.ach.map((a,k)=>`<li class="rv" style="--d:${k+1}"><span>${a}</span></li>`).join('');
+  $('#dSpecs').innerHTML=b.specs.map((r,k)=>`<div class="rv" style="--d:${k+2}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('#dStats').innerHTML=b.stats.map((r,k)=>`<div class="rv" style="--d:${k+3}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  const nx=(i+1)%N;$('#dNext').textContent=`NEXT BOOK: ${pad(nx+1)} ${B[nx].t.toUpperCase()} →`;$('#dNext').style.setProperty('--d',6);$('#dNext').onclick=()=>{leave();setTimeout(()=>{go(nx);setTimeout(()=>enter(nx),700)},350)};
+  const X=b.extra;$('#dExtra').innerHTML=X?`<figure class="rv"><img src="${X.img}" alt="${X.title}" loading="lazy"></figure><div><small class="rv" style="--d:2">${X.label}</small><h4 class="rv" style="--d:3">${X.title}</h4><p class="rv" style="--d:4">${X.text}</p></div>`:'';
+  $('.extraSec').dataset.name=X?X.label:'';
+  $('#dStory').innerHTML=(b.story||[]).map(c=>`<article data-name="${c.era}"><figure class="rv"><img src="${c.img}" alt="${c.place}" loading="lazy">${c.credit?`<figcaption>${c.credit}</figcaption>`:''}</figure><div><div class="era rv" style="--d:2">${c.era} · ${c.place}</div><h4 class="rv" style="--d:3">${c.title}</h4><p class="rv" style="--d:4">${c.text}</p></div></article>`).join('');
+  $('#t1').textContent='';$('#t2').textContent='Open the cover';document.body.classList.add('detail');scrollTo(0,0);
+  const big=$('#dBig');fit(big,b.t,document.documentElement.clientWidth-(small?32:44));big.innerHTML=[...b.t].map((ch,k)=>`<span style="--d:${k}">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  sections()}
+function leave(){if(mode!=='detail')return;mode='browse';theme(null);stopRead();io.disconnect();scrollTo(0,0);root.classList.remove('snapy');document.body.classList.remove('detail');books[active].userData.wantOpen=false;touch();show(active)}
+$('#back').onclick=leave;
+const stopRead=()=>{};
+
+/* ---------- reading progress inside a book ---------- */
+let secs=[],secAt=0,atEnd=false;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.3});
+const topOf=el=>el.getBoundingClientRect().top+scrollY;
+function sections(){io.disconnect();
+  secs=[$('#dHero'),...$('#dStory').querySelectorAll('article'),$('.specs'),$('.bigs')];if(B[active].extra)secs.push($('.extraSec'));
+  secs.forEach(s=>{s.classList.remove('in');if(s!==secs[0])io.observe(s)});
+  $('#rail').innerHTML=secs.map((s,k)=>`<button data-k="${k}"><span>${k?s.dataset.name:'Cover'}</span><i></i></button>`).join('');
+  $('#rail').querySelectorAll('button').forEach(bt=>bt.onclick=()=>scrollTo({top:topOf(secs[+bt.dataset.k]),behavior:reduce?'auto':'smooth'}));
+  secAt=-1;prog()}
+function prog(){if(mode!=='detail'||!secs.length)return;const max=Math.max(1,root.scrollHeight-innerHeight),p=clamp(scrollY/max);
+  $('#progBar').style.transform=`scaleX(${p})`;
+  let k=0;secs.forEach((s,j)=>{if(topOf(s)<=scrollY+innerHeight*.45)k=j});
+  const n=secs.length,end=k===n-1||p>.995;if(k===secAt&&end===atEnd)return;secAt=k;atEnd=end;
+  const left=n-1-k;$('#pcount').innerHTML=`<b>${pad(k+1)} / ${pad(n)}</b><span>${end?'That’s the whole book':left===1?'1 more section below':left+' more sections below'}</span>`;
+  $('#rail').querySelectorAll('button').forEach((bt,j)=>{bt.classList.toggle('on',j===k);bt.classList.toggle('done',j<k)});
+  const m=$('#more');m.classList.toggle('up',end);m.setAttribute('aria-label',end?'Back to the top of this book':'Scroll to the next section');
+  $('#ringText').textContent=end?'BACK TO THE TOP · BACK TO THE TOP · ':'SCROLL TO EXPLORE · SCROLL TO EXPLORE · '}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',()=>{secAt=-1;prog()});
+$('#more').onclick=()=>scrollTo({top:atEnd?0:topOf(secs[Math.min(secs.length-1,secAt+1)]),behavior:reduce?'auto':'smooth'});
+
+/* ---------- summaries: one stacked card per book ---------- */
+let cardsOn=false;const cardsEl=$('#cards');
+$('#marq').innerHTML=(B.slice(1,8).map(b=>`<span>${b.t}</span>`).join('')).repeat(4);
+function cardSide(b){if(b.photo)return`<img src="img/portrait.jpg" alt="Sundram Khorana" style="object-position:50% 20%">`;if(b.cimg)return`<img src="${b.cimg}" alt="">`;
+  if(b.L)return`<img class="logo" src="${b.L.coverURL}" alt="${b.mark} logo">`;return`<b>${b.mark}</b>`}
+function buildCards(){$('#stack').innerHTML=B.map((b,i)=>`<article class="bk" style="--i:${i};--c:${b.c};--k:${b.ink}">
+  <div class="chd"><span>${b.a}</span><span class="pills"><i>${b.y}</i><i>${b.place}</i></span></div>
+  <div class="cbody"><div><b class="num">${pad(i+1)}</b><h3>${b.t}</h3><p>${b.ex}</p><button class="open" data-i="${i}">OPEN THE BOOK →</button></div>
+  <div class="cside"><figure>${cardSide(b)}</figure><dl>${b.stats.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div></div></article>`).join('');
+  const cio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cio.unobserve(en.target)}}),{root:cardsEl,threshold:.15});
+  $('#stack').querySelectorAll('.bk').forEach(c=>cio.observe(c));
+  $('#stack').querySelectorAll('.open').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.i;closeCards();setTimeout(()=>{go(i);setTimeout(()=>enter(i),700)},500)})}
+function openCards(){if(mode==='detail'||cardsOn)return;cardsOn=true;buildCards();cardsEl.scrollTop=0;document.body.classList.add('cardsOn');cardsEl.setAttribute('aria-hidden',false);$('#tCards').setAttribute('aria-pressed',true);$('#tBooks').setAttribute('aria-pressed',false)}
+function closeCards(){if(!cardsOn)return;cardsOn=false;document.body.classList.remove('cardsOn');cardsEl.setAttribute('aria-hidden',true);$('#tCards').setAttribute('aria-pressed',false);$('#tBooks').setAttribute('aria-pressed',true);touch()}
+$('#tCards').onclick=openCards;$('#tBooks').onclick=closeCards;$('#cOrbit').onclick=closeCards;
+$('#cTop').onclick=()=>cardsEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+/* ---------- the tag follows the front book's top corner ---------- */
+function tagUI(){const g=books[active];if(!g)return;const th=B[active].th;
+  let best=null;for(const sx of[-1,1])for(const sz of[-1,1]){v.set(sx*W0/2,H0/2,sz*th/2).applyMatrix4(g.matrixWorld).project(cam);const x=(v.x+1)/2*W,y=(1-v.y)/2*H;if(!best||x-y*.4>best.x-best.y*.4)best={x,y}}
+  const moving=Math.abs(thetaTo-theta)>.08||(!hold&&performance.now()-lastTouch>2600);
+  const hide=mode==='detail'?(scrollY>H*.12):(moving&&hoverI!==active)||!!drag&&drag.m>7;const el=$('#tag');el.style.opacity=hide||!started?0:1;el.style.transform=`translate(${Math.max(8,Math.min(best.x+10,W-el.offsetWidth-10))}px,${Math.max(54,best.y-14)}px)`}
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+  const idle=now-lastTouch>2600;
+  if(mode==='browse'&&!hold&&!drag&&hoverI<0&&idle&&!reduce)thetaTo-=dt*.16;
+  theta+=(thetaTo-theta)*(reduce?1:1-Math.exp(-dt*5));
+  const fi=frontIndex();if(fi!==active&&mode==='browse')show(fi);
+  detail+=((mode==='detail'?1:0)-detail)*(reduce?1:1-Math.exp(-dt*4.5));if(detail<.001&&mode!=='detail')detail=0;
+  if(!rd){dragTo+=dragVel*dt;dragVel*=Math.exp(-dt*2.6)}dragRot+=(dragTo-dragRot)*(reduce?1:1-Math.exp(-dt*12));spin+=dt*.7;
+  for(const g of books){const u=g.userData,h=(mode==='browse'&&u.i===hoverI)?1:0;u.hover+=(h-u.hover)*Math.min(1,dt*10)}
+  bgNow.lerp(bgTo,reduce?1:1-Math.exp(-dt*5));R.setClearColor(bgNow);
+  place(dt);scene.updateMatrixWorld();tagUI();
+  if(!(cardsOn&&cardsEl.getBoundingClientRect().top<1))R.render(scene,cam);requestAnimationFrame(frame)}
+function ready(){if(started)return;started=true;$('#load').classList.add('done')}
+size();addEventListener('resize',size);
+const fontsReady=(document.fonts?Promise.all([document.fonts.load('600 60px "Inter Tight"'),document.fonts.load('500 20px "JetBrains Mono"'),document.fonts.load('700 20px Caveat')]):Promise.resolve()).catch(()=>{});
+const photoReady=new Promise(r=>{if(portraitImg.complete)r();else{portraitImg.onload=r;portraitImg.onerror=r}});
+Promise.all([fontsReady,photoReady]).then(()=>{
+  if(portraitImg.naturalWidth)makePortrait();
+  books=B.map(makeBook);show(0);for(const g of books){const u=g.userData,a=angleOf(u.i),o=geo();g.position.set(o.rx*Math.cos(a),o.y0-6,o.rz*Math.sin(a));g.scale.setScalar(.01)}
+  ready();requestAnimationFrame(frame)});
+window.__fo={B,get portrait(){return portrait},get detail(){return detail},get books(){return books},go,enter,leave,get mode(){return mode},get active(){return active},get started(){return started}};
+</script>
+</body>
+</html>
