@@ -365,10 +365,10 @@ const B=[
   stats:[['Scholarship','25%'],['M&A case rank','14/2000+'],['Veeray sales','₹9L+']],
   long:'Real market exposure first, then the classroom: sharpening fundamentals and learning to lead teams.',
   ex:'I wanted real market exposure before sitting in rooms with people far more experienced than me. Masters’ Union is where I am sharpening the fundamentals and learning to lead teams.'},
- {id:'projects',mark:'Projects',t:'Projects',a:'Models, cases and research',y:'2025–2026',place:'Open the files',c:'#E8E0D0',ink:'#1B1712',kind:'The work',th:.24,
+ {id:'projects',noBig:true,mark:'Projects',t:'Projects',a:'Models, cases and research',y:'2025–2026',place:'Open the files',c:'#E8E0D0',ink:'#1B1712',kind:'The work',th:.24,
   tag:'six files you can open',
-  d:'The models and decks behind the claims. Each one opens or downloads.',
-  ach:['Embassy Office Parks REIT: a 16-sheet DCF on India’s largest office REIT, ending in a Sell rating <a href="files/embassy-reit-dcf.xlsx" download>MODEL ↓</a>','Adani Green Energy: project finance model with debt schedule, IRR and sensitivities <a href="files/adani-green-project-finance.xlsx" download>MODEL ↓</a>','Should Ditto merge with CoverGrid? MnAnalyse 2026, IIT Guwahati, placed 14th of 2000+ <a href="files/ditto-covergrid-mna.pdf" target="_blank" rel="noopener">DECK ↗</a>','LUNA: launch plan for a women’s hormonal-health drink, with K-means segmentation <a href="files/luna-launch-plan.pdf" target="_blank" rel="noopener">DECK ↗</a>','Pepperfry, Keeping the Promise: customer-journey study across Delhi NCR stores <a href="files/pepperfry-keeping-the-promise.pdf" target="_blank" rel="noopener">DECK ↗</a>','goSTOPS JAS 90: live case at Masters’ Union. A go-to-market plan to turn July–September, the network’s slowest season, into a reason to travel: need gap, segmentation, positioning, 7P mix and a launch roadmap with go/no-go metrics <a href="files/gostops-jas90-gtm.pdf" target="_blank" rel="noopener">DECK ↗</a>'],
+  d:'The models and decks behind the claims. Each one opens in a new tab.',
+  ach:['Embassy Office Parks REIT: a 16-sheet DCF on India’s largest office REIT, ending in a Sell rating <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fembassy-reit-dcf.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Adani Green Energy: project finance model with debt schedule, IRR and sensitivities <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fadani-green-project-finance.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Should Ditto merge with CoverGrid? MnAnalyse 2026, IIT Guwahati, placed 14th of 2000+ <a href="files/ditto-covergrid-mna.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','LUNA: launch plan for a women’s hormonal-health drink, with K-means segmentation <a href="files/luna-launch-plan.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','Pepperfry, Keeping the Promise: customer-journey study across Delhi NCR stores <a href="files/pepperfry-keeping-the-promise.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','goSTOPS JAS 90: live case at Masters’ Union. A go-to-market plan to turn July–September, the network’s slowest season, into a reason to travel: need gap, segmentation, positioning, 7P mix and a launch roadmap with go/no-go metrics <a href="files/gostops-jas90-gtm.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>'],
   specs:[['Valuation','Embassy REIT DCF'],['Modelling','Adani Green PF'],['M&A','Ditto × CoverGrid'],['Strategy','LUNA, Pepperfry'],['Go-to-market','goSTOPS JAS 90']],
   stats:[['Files','6'],['M&A case rank','14/2000+'],['REIT call','Sell']],
   long:'Valuation, project finance, M&A and go-to-market work, built in Excel and presented in decks.',
@@ -540,6 +540,8 @@ function enter(i){if(mode!=='browse')return;mode='detail';active=i;show(i);const
   $('#dStory').innerHTML=(b.story||[]).map(c=>`<article data-name="${c.era}"><figure class="rv"><img src="${c.img}" alt="${c.place}" loading="lazy">${c.credit?`<figcaption>${c.credit}</figcaption>`:''}</figure><div><div class="era rv" style="--d:2">${c.era} · ${c.place}</div><h4 class="rv" style="--d:3">${c.title}</h4><p class="rv" style="--d:4">${c.text}</p></div></article>`).join('');
   $('#t1').textContent='';$('#t2').textContent='Open the cover';document.body.classList.add('detail');scrollTo(0,0);
   const big=$('#dBig');fit(big,b.t,document.documentElement.clientWidth-(small?32:44));big.innerHTML=[...b.t].map((ch,k)=>`<span style="--d:${k}">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  /* a book with noBig skips the closing title-and-numbers screen; its "next book" link moves under the list */
+  $('.bigs').hidden=!!b.noBig;(b.noBig?$('.specs>div'):$('.bigs')).appendChild($('#dNext'));
   sections()}
 function leave(){if(mode!=='detail')return;mode='browse';theme(null);stopRead();io.disconnect();scrollTo(0,0);root.classList.remove('snapy');document.body.classList.remove('detail');books[active].userData.wantOpen=false;touch();show(active)}
 $('#back').onclick=leave;
@@ -550,7 +552,7 @@ let secs=[],secAt=0,atEnd=false;
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.3});
 const topOf=el=>el.getBoundingClientRect().top+scrollY;
 function sections(){io.disconnect();
-  secs=[$('#dHero'),...$('#dStory').querySelectorAll('article'),$('.specs'),$('.bigs')];if(B[active].extra)secs.push($('.extraSec'));
+  secs=[$('#dHero'),...$('#dStory').querySelectorAll('article'),$('.specs')];if(!B[active].noBig)secs.push($('.bigs'));if(B[active].extra)secs.push($('.extraSec'));
   secs.forEach(s=>{s.classList.remove('in');if(s!==secs[0])io.observe(s)});
   $('#rail').innerHTML=secs.map((s,k)=>`<button data-k="${k}"><span>${k?s.dataset.name:'Cover'}</span><i></i></button>`).join('');
   $('#rail').querySelectorAll('button').forEach(bt=>bt.onclick=()=>scrollTo({top:topOf(secs[+bt.dataset.k]),behavior:reduce?'auto':'smooth'}));
