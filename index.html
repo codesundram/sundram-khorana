@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sundram Khorana</title>
 <meta name="description" content="Sundram Khorana's career as nine books orbiting him. Click a book to read the role, the work and the results.">
+<link rel="canonical" href="https://sundramkhorana.online/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sundramkhorana.online/">
+<meta property="og:title" content="Sundram Khorana">
+<meta property="og:description" content="Trading, audit, tax and an ACCA, told as nine books. Open one for the role, the work and the results.">
+<meta property="og:image" content="https://sundramkhorana.online/img/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M9 7h11v18H9z' fill='%23FFD21F'/%3E%3Cpath d='M20 9l3 1v14l-3 1z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -209,6 +216,7 @@ html.snapy{scroll-snap-type:y mandatory}
 .specs li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.06em;margin-left:6px;white-space:nowrap}
 .specs li a:hover{text-decoration:underline}
 .specs dl{font-size:max(12px,calc(13.5*var(--u)))}
+.specs dl:empty{display:none}.specs:has(dl:empty){grid-template-columns:1fr}
 .specs dl div{display:flex;justify-content:space-between;gap:20px;padding:calc(12*var(--u)) 0;border-bottom:1px solid var(--line)}
 .specs dt{color:var(--dim);font:400 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;white-space:nowrap}.specs dd{font-weight:600;text-align:right}
 .bigs{display:flex;flex-direction:column;justify-content:center;padding:calc(110*var(--u)) calc(22*var(--u)) calc(90*var(--u))}
@@ -330,7 +338,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
    logo: file in logos/. lm (how it sits on the cover): native = as is, tint = one colour in the book's ink,
    dark2light = dark parts turned white (for dark covers). */
 const B=[
- {id:'about',mark:'About me',t:'Sundram Khorana',a:'Curious by nature, disciplined by boarding school',y:'My story',place:'Jammu & Kashmir',c:'#141A2A',ink:'#E9DCC0',kind:'Who I am',th:.2,photo:true,
+ {id:'about',noSpecs:true,mark:'About me',t:'Sundram Khorana',a:'Curious by nature, disciplined by boarding school',y:'My story',place:'Jammu & Kashmir',c:'#141A2A',ink:'#E9DCC0',kind:'Who I am',th:.2,photo:true,
   tag:'mountains, boarding school and Barça',
   d:'I grew up in the mountains of Jammu & Kashmir, went to boarding school in Shimla and finished school in Varanasi. These are the places that made me.',
   story:[
@@ -338,76 +346,76 @@ const B=[
    {era:'School · through Class 10',place:'Bishop Cotton School, Shimla',title:'A fair ground, where skill was the only currency.',img:'img/bishop-cotton.jpg',text:'Boarding school taught me independence and the value of money. Everyone starts level there, and the only thing that sets you apart is what you can do. I was Student of the Year three years running, in Class 8, 9 and 10, captained the Under-16 cricket, basketball and hockey teams, and played state-level basketball for Shimla district.'},
    {era:'School · Class 12',place:'Rajghat Besant School, Varanasi',title:'From the mountains to the banks of the Ganga.',img:'img/rajghat.jpg',text:'I finished Class 12 at Rajghat Besant School in Varanasi, a long way from the snow I grew up with.'}],
   ach:['Grew up in a family business in Jammu &amp; Kashmir and kept its accounts with my grandfather from age twelve','Student of the Year three years running at Bishop Cotton School, Shimla','Captained the Under-16 cricket, basketball and hockey teams; state-level basketball for Shimla district','Played the lead in A Midsummer Night’s Dream and debated through college','Outside work: scuba diving, football and FC Barcelona'],
-  specs:[['Grew up','Jammu & Kashmir'],['School','Bishop Cotton, Shimla'],['Class 12','Rajghat Besant, Varanasi'],['College','Symbiosis, Pune'],['Now','Masters’ Union, Gurgaon'],['Email','sundram.khorana2027@mastersunion.org']],
+  specs:[['Grew up','Jammu & Kashmir'],['School','Bishop Cotton, Shimla'],['Class 12','Rajghat Besant, Varanasi'],['College','Symbiosis, Pune'],['Now','Masters’ Union, Gurgaon']],
   stats:[['Years in finance','4+'],['ACCA exams cleared','13/13'],['Trader ranking','Top 10%']],
   extra:{label:'Off the clock',title:'Scuba diving',img:'img/scuba.jpg',text:'Of everything I do outside work, this is the one I enjoy most. Under water it is quiet and slow, and all your attention goes on breathing and looking around. No screens, no prices. It isn’t serious, just the thing I keep coming back to.'},
   long:'The rest of the books are the work. This one is where it comes from.',
   ex:'Most people meet finance in a lecture hall. I met it at twelve, across a ledger from my grandfather, on winter breaks from boarding school in the hills.'},
  {id:'symbiosis',logo:'symbiosis.svg',lm:'tint',mark:'Symbiosis',t:'Symbiosis',a:'B.Com in Accounting & Finance',y:'2018–2021',place:'Pune',c:'#B3121D',ink:'#FFFFFF',kind:'College',th:.18,
   tag:'two degrees at once, and a stage',
-  d:'A B.Com in Accounting & Finance at Symbiosis College of Arts and Commerce, taken alongside the full ACCA qualification.',
+  d:'My undergraduate degree, studied alongside the ACCA.',
   ach:['8.98/10 CGPA, in the top 5th percentile of a batch of 792','President of the Effective Communication Club: onboarded 30+ students and designed its curriculum','Played the lead in Shakespeare’s A Midsummer Night’s Dream; active in the debating club','Finance intern at Hero MotoCorp (2019): reconciled 300+ suspense entries, surfaced ₹3L+ in expenses and won a PPO','Co-founded Instaboi (2021), a phone-sensing drone pitched to Y Combinator, VCs and HNIs, and shut it down when COVID broke the supply chain'],
-  specs:[['Institution','Symbiosis College of Arts & Commerce'],['Degree','B.Com, Accounting & Finance'],['Years','2018–2021'],['City','Pune'],['CGPA','8.98 / 10']],
-  stats:[['CGPA','8.98'],['Batch size','792'],['Students onboarded','30+']],
+  specs:[['Institution','Symbiosis College of Arts & Commerce'],['Degree','B.Com, Accounting & Finance'],['Years','2018–2021'],['City','Pune']],
+  stats:[['CGPA','8.98'],['Club members onboarded','30+']],
   long:'Discipline from boarding school turned into capacity: two qualifications, a club, a stage and a startup in the same three years.',
   ex:'Boarding school taught me discipline, and once you are disciplined there is always time for something more. So I did a B.Com and the ACCA at the same time, ran the communication club, played the lead in a Shakespeare play and spent a summer reconciling ledgers at Hero MotoCorp.'},
  {id:'acca',logo:'acca.svg',lm:'native',noWater:true,mark:'ACCA',t:'ACCA',a:'ACCA Affiliate',y:'2018–2021',place:'Global qualification',c:'#FFFFFF',ink:'#D50032',kind:'Qualification',th:.15,
   tag:'thirteen papers, one attempt each',
-  d:'The Association of Chartered Certified Accountants qualification: every exam cleared on the first attempt.',
+  d:'The global accounting qualification from the Association of Chartered Certified Accountants.',
   ach:['Cleared all 13 ACCA exams on the first attempt','Finished in the top 5% of a batch of 100','Built depth in IAS and IFRS accounting, audit, fund management and investment analysis','Completed the ACCA Ethics &amp; Professional Skills Module'],
-  specs:[['Body','ACCA'],['Status','Affiliate'],['Exams','13 of 13, first attempt'],['Ranking','Top 5% of 100'],['Completed','2021']],
-  stats:[['Exams cleared','13/13'],['Attempts per exam','1'],['Batch ranking','Top 5%']],
+  specs:[['Qualification','ACCA'],['Status','Affiliate'],['Years','2018–2021']],
+  stats:[['Exams cleared first time','13/13'],['Batch ranking','Top 5%']],
   long:'The grammar of finance: reporting, audit, tax and financial management, learned properly once.',
   ex:'Thirteen papers, every one cleared on the first attempt. Reporting, audit, tax, financial management. It is the grammar I still use for everything else.'},
  {id:'ey',logo:'ey.svg',lm:'dark2light',mark:'EY',t:'Ernst & Young',a:'Audit Intern',y:'Aug–Dec 2021',place:'Noida',c:'#2E2E38',ink:'#FFE600',kind:'Internship',th:.13,
   tag:'one of three kept from eight',
-  d:'US healthcare audit with the onshore team, working across a portfolio of eleven companies.',
+  d:'My first Big Four firm, on the audit side.',
   ach:['Partnered with the onshore US healthcare audit team on an 11-company portfolio','Ran audit procedures, flagged anomalies and finalised observations with the engagement manager','Converted to full-time: one of only 3 interns out of 8 in the healthcare division'],
   specs:[['Firm','Ernst & Young (Big Four)'],['Role','Audit Intern'],['Practice','US healthcare audit'],['Period','Aug–Dec 2021'],['City','Noida']],
-  stats:[['Companies audited','11'],['Interns converted','3 of 8'],['Months','5']],
+  stats:[['Companies audited','11'],['Interns converted','3 of 8']],
   long:'My first Big Four desk, and the first time a finding I raised changed a decision.',
   ex:'My first Big Four desk. I sat with the onshore US healthcare audit team, ran procedures across eleven companies and learned how a finding becomes a decision. They kept three of the eight of us. I was one.'},
  {id:'kpmg',logo:'kpmg.svg',lm:'tint',mark:'KPMG',t:'KPMG',a:'Tax Associate',y:'May 2022–Jul 2023',place:'Bangalore',c:'#00338D',ink:'#FFFFFF',kind:'Big Four, UK tax',th:.17,
   tag:'eighty-eight clients, eighty-eight deadlines',
-  d:'End-to-end UK tax for a live book of 88 corporate clients: computation, accounting and advisory.',
+  d:'My second Big Four firm, this time on the tax side.',
   ach:['Owned tax computation, accounting and advisory for 88 UK corporate clients','Reviewed capital allowances and R&amp;D claims to maximise reliefs within HMRC rules','Ran client inductions and trained new joiners across the KPMG UK and KGS teams','Won the Best Team Award, Public University Cluster, FY2022','Recommended for Best Associate of the Month three months running in busy season','Identified new revenue opportunities and pitched them to the senior engagement manager'],
   specs:[['Firm','KPMG (Big Four)'],['Role','Tax Associate'],['Practice','UK corporate tax'],['Period','May 2022–Jul 2023'],['City','Bangalore']],
-  stats:[['UK clients','88'],['Team award','FY2022'],['Months recommended','3']],
+  stats:[['UK corporate clients','88'],['Months recommended for Best Associate','3']],
   long:'A client book is a set of promises. This is where I learned to keep eighty-eight of them at once.',
   ex:'Eighty-eight UK clients, each with its own deadline. I owned their tax from computation to advice, trained the people who joined after me, and learned that a client book is really a set of promises.'},
  {id:'futures',logo:'futures.svg',lm:'native',mark:'Futures First',t:'Futures First',a:'Market Analyst',y:'Jul 2023–Feb 2026',place:'Hyderabad',c:'#0E1B2E',ink:'#F2D34B',kind:'Proprietary trading',th:.22,
   tag:'live risk, every single day',
-  d:'Commodities and derivatives on a proprietary trading desk: research, strategy, execution and risk.',
+  d:'Proprietary trading: research, strategy, execution and risk.',
   ach:['Ranked in the top 10 percentile of traders firm-wide within two years, across the branch’s 17-year history','Promoted from Trainee to Analyst in 6 months','Ran 150+ strategies across softs and metals on a USD 100–150K daily margin','Analysed 15 years of macro and micro commodity data; calculated inter-market hedge ratios with Bloomberg and Reuters','Sized positions and stops on volatility and correlation, keeping daily drawdown under $10K at 1:2 risk-reward','Built DCF, comparable-company and back-tested models in Excel and Python; mentored new trainees'],
   specs:[['Firm','Futures First'],['Role','Market Analyst'],['Desk','Commodities & derivatives'],['Period','Jul 2023–Feb 2026'],['City','Hyderabad']],
-  stats:[['Trader ranking','Top 10%'],['Strategies run','150+'],['To promotion','6 months']],
+  stats:[['Trader ranking','Top 10%'],['Strategies run','150+'],['Months to promotion','6']],
   long:'Real money, real risk and no hiding: the place that taught me emotional control.',
   ex:'Trading taught me discipline and emotional control under real risk. The screens do not care how you feel, only what you decide. Within two years I was in the top ten percent of traders in the branch’s seventeen-year history.'},
  {id:'prime',mark:'Prime Roadlines',t:'Prime Roadlines',a:'Operations Lead',y:'Feb 2026–Jun 2026',place:'Jammu & Kashmir',c:'#E2711D',ink:'#13286B',stripe:true,cimg:'img/tanker-ladakh.jpg',kind:'Fuel logistics, family business',th:.16,
   tag:'twenty tankers and a Leh-Ladakh tender',
-  d:'Prime Roadlines, the family’s oil and fuel transport business: I ran its operations before the MBA.',
-  ach:['Coordinated a fleet of 20 oil tankers across drivers, petrol pumps and Indian Oil officials','Managed the Indian Oil tender for Leh-Ladakh: planning, driver recruitment, verification and bidding','Saved about ₹2.5L over 4 months','First kept these accounts at age twelve, alongside my grandfather'],
-  specs:[['Company','Prime Roadlines'],['Business','Oil & fuel transport'],['Role','Operations Lead'],['Period','Feb 2026–Jun 2026'],['Region','Jammu & Kashmir, Ladakh']],
-  stats:[['Tankers','20'],['Saved (about)','₹2.5L'],['Over','4 months']],
-  story:[{era:'Feb–Jun 2026',place:'Jammu & Kashmir to Ladakh',title:'Twenty tankers and a Leh-Ladakh tender.',img:'img/tanker-ladakh.jpg',credit:'An Indian Oil fuel truck on the way to Ladakh. Photo: John Hill, Wikimedia Commons, CC BY-SA 4.0 (number plate blurred)',text:'I coordinated a fleet of twenty oil tankers with drivers, petrol pumps and Indian Oil officials, and put together the Indian Oil tender for Leh-Ladakh: planning, driver recruitment, verification and the bid.'}],
+  d:'The family business: oil and fuel transport.',
+  ach:['Coordinated a fleet of 20 oil tankers across drivers, petrol pumps and Indian Oil officials','Managed the Indian Oil tender for Leh-Ladakh: planning, driver recruitment, verification and bidding','Saved about ₹2.5L over 4 months'],
+  specs:[['Role','Operations Lead'],['Period','Feb 2026–Jun 2026'],['Region','Jammu & Kashmir, Ladakh']],
+  stats:[['Tankers coordinated','20'],['Saved in 4 months (about)','₹2.5L']],
+  story:[{era:'Feb–Jun 2026',place:'Jammu & Kashmir to Ladakh',title:'Twenty tankers and a Leh-Ladakh tender.',img:'img/tanker-ladakh.jpg',credit:'An Indian Oil fuel truck on the way to Ladakh. Photo: John Hill, Wikimedia Commons, CC BY-SA 4.0 (number plate blurred)',text:'This is the business I grew up around. In 2026 I went back to run it.'}],
   long:'Operations is finance with the engine running.',
-  ex:'I grew up around this business. I went back before my MBA to run a fleet of twenty oil tankers, sit across from Indian Oil officials and put together a tender bid for Leh-Ladakh. Operations is finance with the engine running.'},
+  ex:'I grew up around this business. I went back in 2026 to run a fleet of twenty oil tankers, sit across from Indian Oil officials and put together a tender bid for Leh-Ladakh. Operations is finance with the engine running.'},
  {id:'mu',logo:'mu.png',lm:'native',mark:'Masters’ Union',t:'Masters’ Union',a:'PGP, Technology & Business Management',y:'Class of 2027',place:'Gurgaon',c:'#0A0A0A',ink:'#FFFFFF',kind:'Postgraduate',th:.18,
   tag:'learning to lead the room',
-  d:'A postgraduate programme in technology and business management, after real market experience.',
+  d:'Back in the classroom, after real market experience.',
   ach:['Manoj Kohli Scholarship (25% tuition) for academic and professional excellence','1st prize, Masters’ Union Startup Weekend','14th of 2000+ at the MnAnalyse 2026 M&amp;A case competition, IIT Guwahati','Led the team behind Veeray, a luxury glassware store: ₹9L+ in sales across 8 audited trade weeks','Finalist at Demo Day, pitching the brand KYND to VCs'],
-  specs:[['Institution','Masters’ Union'],['Programme','PGP, Tech & Business Mgmt'],['Class of','2027'],['City','Gurgaon'],['Scholarship','Manoj Kohli, 25%']],
+  specs:[['Programme','PGP, Technology & Business Management'],['Class of','2027'],['City','Gurgaon']],
   stats:[['Scholarship','25%'],['M&A case rank','14/2000+'],['Veeray sales','₹9L+']],
   long:'Real market exposure first, then the classroom: sharpening fundamentals and learning to lead teams.',
   ex:'I wanted real market exposure before sitting in rooms with people far more experienced than me. Masters’ Union is where I am sharpening the fundamentals and learning to lead teams.'},
  {id:'projects',noBig:true,mark:'Projects',t:'Projects',a:'Models, cases and research',y:'2025–2026',place:'Open the files',c:'#E8E0D0',ink:'#1B1712',kind:'The work',th:.24,
   tag:'six files you can open',
   d:'The models and decks behind the claims. Each one opens in a new tab.',
-  ach:['Embassy Office Parks REIT: a 16-sheet DCF on India’s largest office REIT, ending in a Sell rating <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fembassy-reit-dcf.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Adani Green Energy: project finance model with debt schedule, IRR and sensitivities <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fadani-green-project-finance.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Should Ditto merge with CoverGrid? MnAnalyse 2026, IIT Guwahati, placed 14th of 2000+ <a href="files/ditto-covergrid-mna.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','LUNA: launch plan for a women’s hormonal-health drink, with K-means segmentation <a href="files/luna-launch-plan.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','Pepperfry, Keeping the Promise: customer-journey study across Delhi NCR stores <a href="files/pepperfry-keeping-the-promise.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','goSTOPS JAS 90: live case at Masters’ Union. A go-to-market plan to turn July–September, the network’s slowest season, into a reason to travel: need gap, segmentation, positioning, 7P mix and a launch roadmap with go/no-go metrics <a href="files/gostops-jas90-gtm.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>'],
-  specs:[['Valuation','Embassy REIT DCF'],['Modelling','Adani Green PF'],['M&A','Ditto × CoverGrid'],['Strategy','LUNA, Pepperfry'],['Go-to-market','goSTOPS JAS 90']],
+  ach:['Embassy Office Parks REIT: a 16-sheet DCF on India’s first listed REIT, ending in a Sell rating <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fembassy-reit-dcf.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Adani Green Energy: project finance model with debt schedule, IRR and sensitivities <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsundramkhorana.online%2Ffiles%2Fadani-green-project-finance.xlsx" target="_blank" rel="noopener">OPEN MODEL ↗</a>','Should Ditto merge with CoverGrid? MnAnalyse 2026, IIT Guwahati, placed 14th of 2000+ <a href="files/ditto-covergrid-mna.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','LUNA: launch plan for a women’s hormonal-health drink, with K-means segmentation <a href="files/luna-launch-plan.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','Pepperfry, Keeping the Promise: customer-journey study across Delhi NCR stores <a href="files/pepperfry-keeping-the-promise.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>','goSTOPS JAS 90: live case at Masters’ Union. A go-to-market plan to turn July–September, the network’s slowest season, into a reason to travel: need gap, segmentation, positioning, 7P mix and a launch roadmap with go/no-go metrics <a href="files/gostops-jas90-gtm.pdf" target="_blank" rel="noopener">OPEN DECK ↗</a>'],
+  specs:[],
   stats:[['Files','6'],['M&A case rank','14/2000+'],['REIT call','Sell']],
   long:'Valuation, project finance, M&A and go-to-market work, built in Excel and presented in decks.',
-  ex:'Models, decks and cases I built. A DCF on India’s largest office REIT that ended in a Sell call. A project finance model for a renewable asset. A merger case that placed fourteenth of two thousand. Open any of them.'}];
+  ex:'Models, decks and cases I built. A DCF on India’s first listed REIT that ended in a Sell call. A project finance model for a renewable asset. A merger case that placed fourteenth of two thousand. Open any of them.'}];
 const N=B.length,W0=1,H0=1.5,STEP=Math.PI*2/N,FRONT=Math.PI/2;
 
 /* ---------- renderer ---------- */
@@ -576,7 +584,7 @@ function enter(i){if(mode!=='browse')return;mode='detail';active=i;show(i);const
   $('#t1').textContent='';$('#t2').textContent='Open the cover';document.body.classList.add('detail');scrollTo(0,0);
   const big=$('#dBig');fit(big,b.t,document.documentElement.clientWidth-(small?32:44));big.innerHTML=[...b.t].map((ch,k)=>`<span style="--d:${k}">${ch===' '?'&nbsp;':ch}</span>`).join('');
   /* a book with noBig skips the closing title-and-numbers screen; its "next book" link moves under the list */
-  $('.bigs').hidden=!!b.noBig;(b.noBig?$('.specs>div'):$('.bigs')).appendChild($('#dNext'));
+  $('.specs').hidden=!!b.noSpecs;$('.bigs').hidden=!!b.noBig;(b.noBig?$('.specs>div'):$('.bigs')).appendChild($('#dNext'));
   sections()}
 function leave(){if(mode!=='detail')return;mode='browse';theme(null);stopRead();io.disconnect();scrollTo(0,0);root.classList.remove('snapy');document.body.classList.remove('detail');books[active].userData.wantOpen=false;touch();show(active)}
 $('#back').onclick=leave;
@@ -587,7 +595,7 @@ let secs=[],secAt=0,atEnd=false;
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in')}),{threshold:.3});
 const topOf=el=>el.getBoundingClientRect().top+scrollY;
 function sections(){io.disconnect();
-  secs=[$('#dHero'),...$('#dStory').querySelectorAll('article'),$('.specs')];if(!B[active].noBig)secs.push($('.bigs'));if(B[active].extra)secs.push($('.extraSec'));
+  secs=[$('#dHero'),...$('#dStory').querySelectorAll('article')];if(!B[active].noSpecs)secs.push($('.specs'));if(!B[active].noBig)secs.push($('.bigs'));if(B[active].extra)secs.push($('.extraSec'));
   secs.forEach(s=>{s.classList.remove('in');if(s!==secs[0])io.observe(s)});
   $('#rail').innerHTML=secs.map((s,k)=>`<button data-k="${k}"><span>${k?s.dataset.name:'Cover'}</span><i></i></button>`).join('');
   $('#rail').querySelectorAll('button').forEach(bt=>bt.onclick=()=>scrollTo({top:topOf(secs[+bt.dataset.k]),behavior:reduce?'auto':'smooth'}));
