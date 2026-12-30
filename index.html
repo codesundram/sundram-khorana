@@ -107,6 +107,8 @@ body.cardsOn .top{z-index:17}
 /* summaries: stacked cards, one per book */
 .cards{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .9s var(--ease),visibility 0s .9s}
 .cards.on{transform:none;visibility:visible;transition:transform .9s var(--ease)}
+/* a dark band under the floating header and tabs so scrolled panel text doesn't run beneath them */
+.cards:before{content:"";position:sticky;top:0;z-index:30;display:block;height:66px;margin-bottom:-66px;background:linear-gradient(#0b0b0b 80%,rgba(11,11,11,0));pointer-events:none}
 .rbtns{display:flex;gap:10px;flex-wrap:wrap}
 .rb{padding:13px 20px;border:1px solid #3a3a3a;border-radius:99px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#ddd;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .rb.solid{background:var(--yellow);border-color:var(--yellow);color:#000}
@@ -151,6 +153,19 @@ body.cardsOn .top{z-index:17}
 .cfoot{display:flex;justify-content:center;gap:12px;padding:0 20px 80px}
 .cfoot button{padding:13px 22px;border:1px solid #3a3a3a;border-radius:99px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#bdbdbd;transition:background .2s,color .2s}
 .cfoot button:hover{background:#fff;color:#000}
+/* contact: numbered rows, Rhea-style */
+.crows{padding:0 calc(28*var(--u)) calc(60*var(--u))}
+.crow2{display:grid;grid-template-columns:calc(70*var(--u)) minmax(0,1fr) auto;gap:calc(24*var(--u));align-items:center;padding:calc(30*var(--u)) 0;border-top:1px solid #2a2a2a;opacity:0;translate:0 40px;transition:opacity .8s var(--ease),translate 1s var(--ease)}
+.crow2:last-child{border-bottom:1px solid #2a2a2a}
+.cards.on .crow2{opacity:1;translate:0 0}
+.cards.on .crow2:nth-child(1){transition-delay:.3s}.cards.on .crow2:nth-child(2){transition-delay:.4s}.cards.on .crow2:nth-child(3){transition-delay:.5s}
+.cn{font:500 max(11px,calc(12*var(--u))) "JetBrains Mono",monospace;color:#8b8b8b}
+.cmain small{font:500 max(10px,calc(11*var(--u))) "JetBrains Mono",monospace;letter-spacing:.14em;color:#8b8b8b}
+.cbig{display:block;margin-top:8px;font:700 clamp(22px,3vw,46px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.035em;word-spacing:.18em;color:#fff;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}
+.cbig:hover{color:var(--yellow)}
+.crow2 .rbtns{justify-content:flex-end}
+button.rb{cursor:pointer;background:none}
+button.rb.ok{background:#fff;border-color:#fff;color:#000}
 body.detail:before,body.detail:after{content:"";position:fixed;left:0;right:0;z-index:4;pointer-events:none}
 body.detail:before{top:0;height:calc(130*var(--u));min-height:96px;background:linear-gradient(var(--bg) 62%,transparent)}
 body.detail:after{bottom:0;height:calc(90*var(--u));min-height:70px;background:linear-gradient(transparent,var(--bg) 55%)}
@@ -225,6 +240,8 @@ html.snapy{scroll-snap-type:y mandatory}
  .ruler{bottom:6px;left:50%;transform:translateX(-50%)}.ruler span{width:34px}
  .back{left:14px;bottom:12px}.brand{left:14px;top:50px;height:28px}.more{bottom:8px;right:8px;width:80px;height:80px}
  .tabs{left:auto;right:12px;top:46px;transform:none}.pcount{left:auto;right:14px;top:52px;transform:none}.pcount span{display:none}.rail{display:none}
+ .cards:before{height:100px;margin-bottom:-100px}
+ .crows{padding:0 16px 40px}.crow2{grid-template-columns:1fr;gap:12px;padding:22px 0}.cn{display:none}.crow2 .rbtns{justify-content:flex-start}.rb{padding:11px 15px}
  .chead{padding:110px 16px 30px}.crow{flex-direction:column;align-items:flex-start}.stack{padding:0 10px 10vh}
  .bk{top:calc(92px + var(--i)*8px);min-height:auto;padding:16px 16px 20px;border-radius:18px;margin-bottom:5vh}
  .bk .chd{flex-direction:column;align-items:flex-start}.pills{justify-content:flex-start}
@@ -244,7 +261,7 @@ html.snapy{scroll-snap-type:y mandatory}
 <div class="load" id="load">SUNDRAM KHORANA</div>
 
 <header class="ui top"><b>SUNDRAM KHORANA</b><button id="bIndex">Index</button><button id="bContact" class="hidem">Contact</button></header>
-<div class="ui tabs browse" role="group" aria-label="View"><button id="tBooks" aria-pressed="true">Books</button><button id="tCards" aria-pressed="false">Summaries</button><button id="tResume" aria-pressed="false">Resume</button></div>
+<div class="ui tabs browse" role="group" aria-label="View"><button id="tBooks" aria-pressed="true">Books</button><button id="tCards" aria-pressed="false">Summaries</button><button id="tResume" aria-pressed="false">Resume</button><button id="tContact" aria-pressed="false">Contact</button></div>
 <div class="ui right"><button class="round browse hidem" id="bFull" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="seg browse" role="group" aria-label="Motion"><button id="vOrbit" aria-pressed="true">Orbit</button><button id="vHold" aria-pressed="false">Hold</button></div><button class="round" id="bShuffle" aria-label="Random book"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3M13 10c1-1.5 2-3 4-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button></div>
 
 <div class="tag" id="tag"><span class="t1" id="t1"></span><button class="t2" id="t2"></button></div>
@@ -282,8 +299,26 @@ html.snapy{scroll-snap-type:y mandatory}
   <footer class="cfoot"><button id="rTop">BACK TO THE TOP ↑</button><button id="rOrbit">BACK TO THE ORBIT</button></footer>
 </section>
 
+<section class="cards" id="contact" aria-hidden="true" aria-label="Contact">
+  <header class="chead"><small>✦ CONTACT</small><h2>Let’s talk.</h2><div class="crow"><p>The quickest way to reach me is email. Pick your mail app below and a new message opens with my address already filled in.</p></div></header>
+  <div class="crows">
+    <div class="crow2">
+      <span class="cn">01</span><div class="cmain"><small>EMAIL</small><a class="cbig" href="mailto:sundram.khorana2027@mastersunion.org">sundram.khorana2027@<wbr>mastersunion.org</a></div>
+      <div class="rbtns"><a class="rb solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sundram.khorana2027@mastersunion.org" target="_blank" rel="noopener">WRITE IN GMAIL ↗</a><a class="rb" href="https://outlook.live.com/mail/0/deeplink/compose?to=sundram.khorana2027@mastersunion.org" target="_blank" rel="noopener">OUTLOOK ↗</a><a class="rb" href="mailto:sundram.khorana2027@mastersunion.org">OTHER MAIL APP ↗</a><button class="rb" data-copy="sundram.khorana2027@mastersunion.org">COPY</button></div>
+    </div>
+    <div class="crow2">
+      <span class="cn">02</span><div class="cmain"><small>PHONE</small><a class="cbig" href="tel:+919682133372">+91 96821 33372</a></div>
+      <div class="rbtns"><a class="rb" href="tel:+919682133372">CALL</a><button class="rb" data-copy="+91 9682133372">COPY</button></div>
+    </div>
+    <div class="crow2">
+      <span class="cn">03</span><div class="cmain"><small>LINKEDIN</small><a class="cbig" href="https://www.linkedin.com/in/sundram-khorana" target="_blank" rel="noopener">linkedin.com/in/<wbr>sundram-khorana</a></div>
+      <div class="rbtns"><a class="rb" href="https://www.linkedin.com/in/sundram-khorana" target="_blank" rel="noopener">OPEN ↗</a></div>
+    </div>
+  </div>
+  <footer class="cfoot"><button id="kOrbit">BACK TO THE ORBIT</button></footer>
+</section>
+
 <div class="sheet" id="sIndex" aria-hidden="true"><button class="x">CLOSE ×</button><ol id="idx"></ol></div>
-<div class="sheet" id="sContact" aria-hidden="true"><button class="x">CLOSE ×</button><div class="card"><small>CONTACT</small>Happy to talk. The quickest ways to reach me are below.<a href="mailto:sundram.khorana2027@mastersunion.org">sundram.khorana2027@mastersunion.org</a><a href="https://www.linkedin.com/in/sundram-khorana" target="_blank" rel="noopener">linkedin.com/in/sundram-khorana ↗</a><a href="files/Sundram_Khorana_Resume.pdf" download>Download resume ↓</a></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -505,8 +540,8 @@ $('#vOrbit').onclick=()=>setHold(false);$('#vHold').onclick=()=>setHold(true);
 $('#bShuffle').onclick=()=>{let i;do{i=(Math.random()*N)|0}while(i===active);if(mode==='detail'){leave();setTimeout(()=>go(i),350)}else go(i)};
 $('#bFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
 $('#idx').innerHTML=B.map((b,i)=>`<li><button data-i="${i}"><span>${pad(i+1)}</span>${b.t}<span>${b.y}</span></button></li>`).join('');
-const sheets=[$('#sIndex'),$('#sContact')],sheetOpen=()=>sheets.some(s=>s.classList.contains('open')),closeSheets=()=>sheets.forEach(s=>{s.classList.remove('open');s.setAttribute('aria-hidden',true)});
-const openS=s=>{closeSheets();s.classList.add('open');s.setAttribute('aria-hidden',false)};$('#bIndex').onclick=()=>openS(sheets[0]);$('#bContact').onclick=()=>openS(sheets[1]);
+const sheets=[$('#sIndex')],sheetOpen=()=>sheets.some(s=>s.classList.contains('open')),closeSheets=()=>sheets.forEach(s=>{s.classList.remove('open');s.setAttribute('aria-hidden',true)});
+const openS=s=>{closeSheets();s.classList.add('open');s.setAttribute('aria-hidden',false)};$('#bIndex').onclick=()=>openS(sheets[0]);
 sheets.forEach(s=>{s.onclick=ev=>{if(ev.target===s||ev.target.classList.contains('x'))closeSheets()}});
 $('#idx').querySelectorAll('button').forEach(b=>b.onclick=()=>{closeSheets();const i=+b.dataset.i;if(mode==='detail'){leave();setTimeout(()=>{go(i);setTimeout(()=>enter(i),700)},350)}else{go(i);setTimeout(()=>enter(i),700)}});
 $('#t2').onclick=()=>{if(mode==='detail')toggleOpen();else enter(active)};
@@ -581,7 +616,7 @@ function buildCards(){$('#stack').innerHTML=B.map((b,i)=>`<article class="bk" st
   const cio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cio.unobserve(en.target)}}),{root:cardsEl,threshold:.15});
   $('#stack').querySelectorAll('.bk').forEach(c=>cio.observe(c));
   $('#stack').querySelectorAll('.open').forEach(bt=>bt.onclick=()=>{const i=+bt.dataset.i;closeCards();setTimeout(()=>{go(i);setTimeout(()=>enter(i),700)},500)})}
-const tabBtn={books:$('#tBooks'),cards:$('#tCards'),resume:$('#tResume')};
+const conEl=$('#contact'),tabBtn={books:$('#tBooks'),cards:$('#tCards'),resume:$('#tResume'),contact:$('#tContact')};
 const pressTab=k=>{for(const n in tabBtn)tabBtn[n].setAttribute('aria-pressed',n===k)};
 function openPanel(el,k){if(mode==='detail'||panelEl===el)return;const prev=panelEl;
   if(k==='cards')buildCards();el.scrollTop=0;el.style.zIndex=16;el.classList.add('on');el.setAttribute('aria-hidden',false);
@@ -589,6 +624,13 @@ function openPanel(el,k){if(mode==='detail'||panelEl===el)return;const prev=pane
   panelEl=el;cardsOn=true;document.body.classList.add('cardsOn');pressTab(k)}
 const openCards=()=>openPanel(cardsEl,'cards'),openResume=()=>openPanel(resEl,'resume');
 function closeCards(){if(!cardsOn)return;panelEl.classList.remove('on');panelEl.setAttribute('aria-hidden',true);panelEl=null;cardsOn=false;document.body.classList.remove('cardsOn');pressTab('books');touch()}
+const openContact=()=>openPanel(conEl,'contact');
+$('#tContact').onclick=openContact;$('#kOrbit').onclick=closeCards;
+/* the header "Contact" link opens the same panel, leaving an open book first */
+$('#bContact').onclick=()=>{if(mode==='detail'){leave();setTimeout(openContact,450)}else openContact()};
+conEl.querySelectorAll('[data-copy]').forEach(bt=>bt.onclick=async()=>{const v=bt.dataset.copy;let ok=false;
+  try{await navigator.clipboard.writeText(v);ok=true}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+  bt.textContent=ok?'COPIED ✓':'COPY FAILED';bt.classList.toggle('ok',ok);setTimeout(()=>{bt.textContent='COPY';bt.classList.remove('ok')},1600)});
 $('#tCards').onclick=openCards;$('#tResume').onclick=openResume;$('#tBooks').onclick=closeCards;$('#cOrbit').onclick=closeCards;$('#rOrbit').onclick=closeCards;
 $('#cTop').onclick=()=>cardsEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('#rTop').onclick=()=>resEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
